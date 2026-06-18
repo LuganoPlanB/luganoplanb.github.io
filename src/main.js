@@ -1,9 +1,10 @@
-import "./theme/theme.css";
 import "./style.css";
+import "./theme/theme.css";
 
 import {
   createPlanBHeader,
   createPlanBPageShell,
+  initializePlanBThemeToggle,
 } from "./theme/index.js";
 
 const app = document.querySelector("#app");
@@ -32,8 +33,8 @@ app.replaceChildren(
         <article class="planb-card">
           <h3>Theme based</h3>
           <p>
-            Header, hero image, layout tokens, and page shell styles are vendored
-            in <code>src/theme</code>.
+            Header, hero image, layout tokens, and page shell styles are
+            vendored in <code>src/theme</code>.
           </p>
         </article>
         <article class="planb-card">
@@ -47,3 +48,5 @@ app.replaceChildren(
     `,
   }),
 );
+
+initializePlanBThemeToggle();

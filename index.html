@@ -3,11 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
       content="Placeholder website for the Plan B Foundation"
     />
     <title>Plan B Foundation</title>
+    <script>
+      {
+        const colorScheme = localStorage.getItem("planb-color-scheme");
+
+        if (colorScheme) {
+          document.querySelector('meta[name="color-scheme"]').content = colorScheme;
+          document.documentElement.dataset.theme = colorScheme;
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>
