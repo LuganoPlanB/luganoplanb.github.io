@@ -34,13 +34,12 @@
     url("./assets/front_hero_desktop_frame.jpg") center / cover no-repeat,
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.28)),
     var(--planb-color-canvas-alt);
-  --planb-hero-line-shadow:
-    0 0 20px rgba(255, 93, 177, 0.28),
-    0 0 32px rgba(35, 245, 255, 0.32);
   --planb-hero-orb-background: radial-gradient(circle, rgba(35, 245, 255, 0.26) 0%, rgba(116, 104, 255, 0.12) 40%, transparent 72%);
   --planb-hero-title-shadow:
-    0 2px 12px rgba(255, 255, 255, 0.42),
-    0 10px 30px rgba(8, 41, 82, 0.18);
+    0 0 12px rgba(255, 255, 255, 0.6),
+    0 0 36px rgba(255, 255, 255, 0.4);
+  --planb-lede-shadow: none;
+  --planb-lede-background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 15%, rgba(255,255,255,0.6) 85%, transparent 100%);
   --planb-eyebrow-background: rgba(255, 255, 255, 0.72);
   --planb-eyebrow-shadow: 0 12px 24px rgba(8, 41, 82, 0.08);
   --planb-eyebrow-dot-background: var(--planb-gradient-rainbow);
@@ -48,8 +47,8 @@
     0 0 0 4px rgba(79, 151, 233, 0.12),
     0 0 12px rgba(35, 245, 255, 0.24);
   --planb-shadow-panel:
-    0 24px 60px rgba(8, 41, 82, 0.12),
-    inset -10px -10px 18px rgba(8, 41, 82, 0.08);
+    0 18px 44px rgba(8, 41, 82, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.84) inset;
   --planb-panel-background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(243, 249, 255, 0.98)),
     var(--planb-color-panel);
@@ -59,8 +58,10 @@
     var(--planb-color-panel-strong);
   --planb-card-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 16px 36px rgba(8, 41, 82, 0.08);
-  --planb-card-orb-background: radial-gradient(circle, rgba(255, 93, 177, 0.12) 0%, rgba(35, 245, 255, 0.08) 48%, transparent 70%);
+    0 10px 24px rgba(8, 41, 82, 0.06);
+  --planb-card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 14px 28px color-mix(in srgb, var(--planb-color-accent) 10%, transparent);
   accent-color: var(--planb-color-accent);
   scrollbar-color: color-mix(in srgb, var(--planb-color-accent) 68%, transparent) color-mix(in srgb, var(--planb-color-canvas-alt) 88%, transparent);
   scrollbar-width: thin;
@@ -99,25 +100,33 @@
       url("./assets/front_hero_desktop_frame.jpg") center / cover no-repeat,
       linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.42)),
       var(--planb-color-canvas);
-    --planb-hero-line-shadow:
-      0 0 20px rgba(247, 147, 26, 0.24),
-      0 0 28px rgba(225, 83, 100, 0.2);
     --planb-hero-orb-background: radial-gradient(circle, rgba(225, 83, 100, 0.22) 0%, rgba(247, 147, 26, 0.12) 42%, transparent 72%);
     --planb-hero-title-shadow:
-      0 2px 8px rgba(0, 0, 0, 0.75),
-      0 10px 28px rgba(0, 0, 0, 0.55);
+      0 0 12px rgba(0, 0, 0, 0.92),
+      0 0 36px rgba(0, 0, 0, 0.7);
+    /* ↑ keep in sync with :root[data-theme="dark"] block below */
+    --planb-lede-shadow:
+      0 0 8px #000,
+      0 0 22px #000,
+      0 0 48px #000;
+    --planb-lede-background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 15%, rgba(0,0,0,0.45) 85%, transparent 100%);
     --planb-eyebrow-background: rgba(19, 17, 17, 0.7);
     --planb-eyebrow-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
     --planb-eyebrow-dot-background: linear-gradient(180deg, var(--planb-color-highlight), var(--planb-color-accent));
     --planb-eyebrow-dot-shadow:
       0 0 0 4px rgba(247, 147, 26, 0.12),
       0 0 12px rgba(225, 83, 100, 0.18);
-    --planb-shadow-panel: 0 30px 80px rgba(0, 0, 0, 0.32);
+    --planb-shadow-panel: 0 22px 56px rgba(0, 0, 0, 0.28);
     --planb-panel-background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
     --planb-panel-bar-shadow: 0 0 18px rgba(247, 147, 26, 0.12);
     --planb-card-background: var(--planb-color-panel);
     --planb-card-shadow: none;
-    --planb-card-orb-background: radial-gradient(circle, rgba(247, 147, 26, 0.14) 0%, rgba(225, 83, 100, 0.09) 46%, transparent 70%);
+    --planb-card-shadow-hover: 0 18px 34px rgba(0, 0, 0, 0.22);
+  }
+
+  .planb-eyebrow {
+    background: linear-gradient(90deg, transparent 0%, var(--planb-eyebrow-background) 20%, var(--planb-eyebrow-background) 80%, transparent 100%);
+    box-shadow: var(--planb-eyebrow-shadow);
   }
 }
 
@@ -155,13 +164,10 @@
     url("./assets/front_hero_desktop_frame.jpg") center / cover no-repeat,
     linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.78)),
     var(--planb-color-canvas-alt);
-  --planb-hero-line-shadow:
-    0 0 20px rgba(255, 93, 177, 0.28),
-    0 0 32px rgba(35, 245, 255, 0.32);
   --planb-hero-orb-background: radial-gradient(circle, rgba(35, 245, 255, 0.26) 0%, rgba(116, 104, 255, 0.12) 40%, transparent 72%);
   --planb-hero-title-shadow:
-    0 0 18px rgba(35, 245, 255, 0.16),
-    0 0 28px rgba(116, 104, 255, 0.08);
+    0 0 12px rgba(255, 255, 255, 0.6),
+    0 0 36px rgba(255, 255, 255, 0.4);
   --planb-eyebrow-background: rgba(255, 255, 255, 0.72);
   --planb-eyebrow-shadow: 0 12px 24px rgba(8, 41, 82, 0.08);
   --planb-eyebrow-dot-background: var(--planb-gradient-rainbow);
@@ -169,8 +175,8 @@
     0 0 0 4px rgba(79, 151, 233, 0.12),
     0 0 12px rgba(35, 245, 255, 0.24);
   --planb-shadow-panel:
-    0 24px 60px rgba(8, 41, 82, 0.12),
-    inset -10px -10px 18px rgba(8, 41, 82, 0.08);
+    0 18px 44px rgba(8, 41, 82, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.84) inset;
   --planb-panel-background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(243, 249, 255, 0.98)),
     var(--planb-color-panel);
@@ -180,8 +186,10 @@
     var(--planb-color-panel-strong);
   --planb-card-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    0 16px 36px rgba(8, 41, 82, 0.08);
-  --planb-card-orb-background: radial-gradient(circle, rgba(255, 93, 177, 0.12) 0%, rgba(35, 245, 255, 0.08) 48%, transparent 70%);
+    0 10px 24px rgba(8, 41, 82, 0.06);
+  --planb-card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 14px 28px color-mix(in srgb, var(--planb-color-accent) 10%, transparent);
 }
 
 :root[data-theme="dark"] {
@@ -217,25 +225,33 @@
     url("./assets/front_hero_desktop_frame.jpg") center / cover no-repeat,
     linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.42)),
     var(--planb-color-canvas);
-  --planb-hero-line-shadow:
-    0 0 20px rgba(247, 147, 26, 0.24),
-    0 0 28px rgba(225, 83, 100, 0.2);
   --planb-hero-orb-background: radial-gradient(circle, rgba(225, 83, 100, 0.22) 0%, rgba(247, 147, 26, 0.12) 42%, transparent 72%);
   --planb-hero-title-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.75),
-    0 10px 28px rgba(0, 0, 0, 0.55);
+    0 0 12px rgba(0, 0, 0, 0.92),
+    0 0 36px rgba(0, 0, 0, 0.7);
+  /* ↑ keep in sync with @media (prefers-color-scheme: dark) block above */
+  --planb-lede-shadow:
+    0 0 8px #000,
+    0 0 22px #000,
+    0 0 48px #000;
+  --planb-lede-background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 15%, rgba(0,0,0,0.45) 85%, transparent 100%);
   --planb-eyebrow-background: rgba(19, 17, 17, 0.7);
   --planb-eyebrow-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
   --planb-eyebrow-dot-background: linear-gradient(180deg, var(--planb-color-highlight), var(--planb-color-accent));
   --planb-eyebrow-dot-shadow:
     0 0 0 4px rgba(247, 147, 26, 0.12),
     0 0 12px rgba(225, 83, 100, 0.18);
-  --planb-shadow-panel: 0 30px 80px rgba(0, 0, 0, 0.32);
+  --planb-shadow-panel: 0 22px 56px rgba(0, 0, 0, 0.28);
   --planb-panel-background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
   --planb-panel-bar-shadow: 0 0 18px rgba(247, 147, 26, 0.12);
   --planb-card-background: var(--planb-color-panel);
   --planb-card-shadow: none;
-  --planb-card-orb-background: radial-gradient(circle, rgba(247, 147, 26, 0.14) 0%, rgba(225, 83, 100, 0.09) 46%, transparent 70%);
+  --planb-card-shadow-hover: 0 18px 34px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="dark"] .planb-eyebrow {
+  background: linear-gradient(90deg, transparent 0%, var(--planb-eyebrow-background) 20%, var(--planb-eyebrow-background) 80%, transparent 100%);
+  box-shadow: var(--planb-eyebrow-shadow);
 }
 
 html,
@@ -275,8 +291,103 @@ h3 {
   min-height: 100dvh;
 }
 
+.planb-site-header {
+  position: relative;
+  z-index: 2;
+  border-bottom: var(--planb-border-soft);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--planb-color-canvas) 94%, transparent), color-mix(in srgb, var(--planb-color-canvas-alt) 88%, transparent)),
+    var(--planb-color-canvas);
+}
+
+.planb-site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.planb-brand,
+.planb-site-nav a,
+.planb-header-action {
+  color: var(--planb-color-accent-strong);
+  text-decoration: none;
+}
+
+.planb-brand {
+  display: inline-flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-weight: 800;
+}
+
+.planb-brand__mark {
+  display: inline-block;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  border-radius: 999px;
+  background: var(--planb-gradient-rainbow);
+  box-shadow: var(--planb-eyebrow-dot-shadow);
+}
+
+.planb-site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planb-site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--planb-color-text-soft);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.planb-site-nav a:hover {
+  color: var(--planb-color-accent-strong);
+}
+
+.planb-header-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.58rem 0.9rem;
+  border: var(--planb-border-soft);
+  border-radius: 999px;
+  background: var(--planb-color-panel);
+  font-size: 0.88rem;
+  font-weight: 800;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--planb-color-text) 8%, transparent);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.planb-header-action:hover {
+  border-color: color-mix(in srgb, var(--planb-color-accent) 42%, transparent);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--planb-color-accent) 12%, transparent);
+  transform: translateY(-1px);
+}
+
+.planb-brand:focus-visible,
+.planb-site-nav a:focus-visible,
+.planb-header-action:focus-visible {
+  outline: 2px solid var(--planb-color-neon-cyan);
+  outline-offset: 3px;
+}
+
 .planb-container {
-  width: min(1440px, calc(100% - 40px));
+  width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
 }
 
@@ -292,20 +403,7 @@ h3 {
   position: absolute;
   inset: 0;
   background: var(--planb-gradient-hero);
-  opacity: 0.82;
-}
-
-.planb-hero::before {
-  content: "";
-  position: absolute;
-  inset: auto 10% 8% auto;
-  width: min(28rem, 34vw);
-  height: 0.32rem;
-  border-radius: 999px;
-  background: var(--planb-gradient-rainbow);
-  box-shadow: var(--planb-hero-line-shadow);
-  opacity: 0.95;
-  pointer-events: none;
+  opacity: 0.50;
 }
 
 .planb-hero::after {
@@ -337,27 +435,26 @@ h3 {
   gap: 0.5rem;
   width: fit-content;
   margin: 0 0 16px;
-  padding: 0.55rem 0.95rem;
-  border: var(--planb-border-strong);
-  border-radius: 999px;
-  background: var(--planb-eyebrow-background);
   color: var(--planb-color-accent-strong);
   font-size: 0.82rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  box-shadow: var(--planb-eyebrow-shadow);
 }
 
 .planb-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
   justify-self: end;
   align-self: start;
   min-width: 7.75rem;
   min-height: 2.75rem;
   padding: 0.7rem 1rem;
-  border: var(--planb-border-strong);
+  border: var(--planb-border-soft);
   border-radius: 999px;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--planb-color-panel) 92%, white 8%), color-mix(in srgb, var(--planb-color-panel-strong) 96%, transparent)),
+    linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--planb-color-panel) 92%, white 8%) 15%, color-mix(in srgb, var(--planb-color-panel-strong) 96%, transparent) 85%, transparent 100%),
     var(--planb-color-panel);
   color: var(--planb-color-accent-strong);
   font: inherit;
@@ -373,7 +470,17 @@ h3 {
     box-shadow 160ms ease;
 }
 
+.planb-theme-toggle::before {
+  content: "";
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 999px;
+  background: var(--planb-gradient-rainbow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--planb-color-accent) 14%, transparent);
+}
+
 .planb-theme-toggle:hover {
+  border-color: color-mix(in srgb, var(--planb-color-accent) 44%, transparent);
   transform: translateY(-1px);
   box-shadow: 0 16px 30px color-mix(in srgb, var(--planb-color-accent) 20%, transparent);
 }
@@ -392,19 +499,32 @@ h3 {
   box-shadow: var(--planb-eyebrow-dot-shadow);
 }
 
+.planb-hero .planb-eyebrow {
+  padding: 0.55rem 0.95rem;
+}
+
+.planb-panel .planb-eyebrow {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
 .planb-main h2 {
   color: var(--planb-color-accent);
   background: var(--planb-gradient-heading);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.12;
   padding-bottom: 0.08em;
   text-wrap: balance;
 }
 
 .planb-hero h1 {
   color: var(--planb-color-accent-strong);
-  max-width: 11ch;
+  max-width: 15ch;
   font-size: clamp(3rem, 8vw, 4.75rem);
   font-weight: 800;
   line-height: 1.08;
@@ -412,14 +532,8 @@ h3 {
   text-shadow: var(--planb-hero-title-shadow);
 }
 
-.planb-main h2 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.12;
-}
-
 .planb-main h3 {
-  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  font-size: clamp(1.12rem, 2vw, 1.45rem);
   font-weight: 700;
   line-height: 1.15;
   color: var(--planb-color-accent-strong);
@@ -433,22 +547,38 @@ h3 {
 }
 
 .planb-lede {
+  position: relative;
   max-width: 40rem;
   margin: 20px 0 0;
   font-size: clamp(1rem, 2vw, 1.35rem);
   line-height: 1.5;
   text-wrap: pretty;
+  text-shadow: var(--planb-lede-shadow);
+  background: var(--planb-lede-background);
+  border-radius: 10px;
+  padding: 12px 28px;
+}
+
+.planb-lede::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 8rem;
+  height: 0.3rem;
+  background: var(--planb-gradient-rainbow);
+  mask: linear-gradient(90deg, black 0%, black 60%, transparent 100%);
+  -webkit-mask: linear-gradient(90deg, black 0%, black 60%, transparent 100%);
 }
 
 .planb-main {
-  padding: 48px 0 96px;
+  padding: 56px 0 96px;
 }
 
 .planb-panel {
-  margin-top: 44px;
-  padding: 32px;
+  margin-top: 28px;
+  padding: 28px;
   border: var(--planb-border-soft);
-  border-radius: 28px;
+  border-radius: 16px;
   background: var(--planb-panel-background);
   box-shadow: var(--planb-shadow-panel);
   position: relative;
@@ -459,20 +589,22 @@ h3 {
   content: "";
   position: absolute;
   inset: 0 auto auto 0;
-  width: 12rem;
-  height: 0.38rem;
-  border-radius: 999px;
+  width: 24rem;
+  height: 0.75rem;
   background: var(--planb-gradient-rainbow);
   box-shadow: var(--planb-panel-bar-shadow);
+  mask: linear-gradient(90deg, black 0%, black 80%, transparent 100%);
+  -webkit-mask: linear-gradient(90deg, black 0%, black 80%, transparent 100%);
 }
 
 .planb-panel:first-child {
-  margin-top: -42px;
+  margin-top: 0;
 }
 
 .planb-section-heading {
   display: grid;
   gap: 10px;
+  margin-bottom: 24px;
 }
 
 .planb-section-heading p {
@@ -485,29 +617,28 @@ h3 {
 
 .planb-grid {
   display: grid;
-  gap: 20px;
+  gap: 16px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .planb-card {
-  border-radius: 22px;
+  border-radius: 12px;
   border: var(--planb-border-soft);
   background: var(--planb-card-background);
-  padding: 22px;
+  padding: 20px;
   box-shadow: var(--planb-card-shadow);
   position: relative;
   overflow: hidden;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 }
 
-.planb-card::before {
-  content: "";
-  position: absolute;
-  inset: auto -12% -20% auto;
-  width: 10rem;
-  height: 10rem;
-  border-radius: 999px;
-  background: var(--planb-card-orb-background);
-  pointer-events: none;
+.planb-card:hover {
+  border-color: color-mix(in srgb, var(--planb-color-accent) 36%, transparent);
+  box-shadow: var(--planb-card-shadow-hover);
+  transform: translateY(-2px);
 }
 
 .planb-card p:last-child {
@@ -516,6 +647,297 @@ h3 {
 
 .planb-card h3 {
   margin-bottom: 0.7rem;
+}
+
+.planb-card-kicker {
+  margin: 0;
+  color: var(--planb-color-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.planb-logo-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.planb-logo-card {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  padding: 20px;
+  border: var(--planb-border-soft);
+  border-radius: 12px;
+  background: var(--planb-card-background);
+  box-shadow: var(--planb-card-shadow);
+}
+
+.planb-logo-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border-radius: 14px;
+  background:
+    linear-gradient(var(--planb-color-panel), var(--planb-color-panel)) padding-box,
+    var(--planb-gradient-rainbow) border-box;
+  border: 2px solid transparent;
+  color: var(--planb-color-accent-strong);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.planb-logo-card h3,
+.planb-timeline h3 {
+  margin-bottom: 0.45rem;
+}
+
+.planb-logo-card p,
+.planb-timeline p {
+  margin: 0;
+  color: var(--planb-color-text-soft);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.planb-timeline {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planb-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 18px;
+  padding: 0 0 28px;
+}
+
+.planb-timeline__item::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(5rem + 0.48rem);
+  inline-size: 1px;
+  background: color-mix(in srgb, var(--planb-color-accent) 28%, transparent);
+}
+
+.planb-timeline__item::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.34rem;
+  inset-inline-start: calc(5rem + 0.12rem);
+  inline-size: 0.76rem;
+  block-size: 0.76rem;
+  border-radius: 999px;
+  background: var(--planb-gradient-rainbow);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--planb-color-accent) 12%, transparent);
+}
+
+.planb-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.planb-timeline__item:last-child::before {
+  display: none;
+}
+
+.planb-timeline time {
+  color: var(--planb-color-accent-strong);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.planb-publication-grid,
+.planb-software-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.planb-publication-card,
+.planb-software-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 22px;
+  border: var(--planb-border-soft);
+  border-radius: 12px;
+  background: var(--planb-card-background);
+  box-shadow: var(--planb-card-shadow);
+}
+
+.planb-publication-card h3,
+.planb-software-card h3 {
+  margin: 0;
+}
+
+.planb-publication-card p,
+.planb-software-card p {
+  margin: 0;
+  color: var(--planb-color-text-soft);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.planb-meta-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.planb-meta-list div {
+  display: grid;
+  gap: 2px;
+}
+
+.planb-meta-list dt {
+  color: var(--planb-color-accent-strong);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.planb-meta-list dd {
+  margin: 0;
+  color: var(--planb-color-text-soft);
+}
+
+.planb-software-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.planb-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.planb-button-link,
+.planb-text-link {
+  width: fit-content;
+  font-weight: 800;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.24em;
+}
+
+.planb-button-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.62rem 0.95rem;
+  border: var(--planb-border-soft);
+  border-radius: 999px;
+  background: var(--planb-color-accent-strong);
+  color: var(--planb-color-canvas);
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.planb-button-link:hover {
+  background: var(--planb-color-accent);
+  transform: translateY(-1px);
+}
+
+.planb-text-link {
+  color: var(--planb-color-accent-strong);
+}
+
+.planb-button-link:focus-visible,
+.planb-text-link:focus-visible,
+.planb-footer a:focus-visible {
+  outline: 2px solid var(--planb-color-neon-cyan);
+  outline-offset: 3px;
+}
+
+.planb-footer {
+  border-top: var(--planb-border-soft);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--planb-color-panel) 86%, transparent), color-mix(in srgb, var(--planb-color-canvas-alt) 92%, transparent)),
+    var(--planb-color-canvas-alt);
+}
+
+.planb-footer__inner {
+  display: grid;
+  gap: 28px;
+  padding: 44px 0 32px;
+}
+
+.planb-footer__brand {
+  display: grid;
+  gap: 12px;
+  max-width: 34rem;
+}
+
+.planb-footer__brand p,
+.planb-footer__meta {
+  margin: 0;
+  color: var(--planb-color-text-soft);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.planb-footer__nav {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.planb-footer__nav h2 {
+  margin: 0 0 0.75rem;
+  color: var(--planb-color-accent-strong);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.planb-footer__nav ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planb-footer__nav a {
+  color: var(--planb-color-text-soft);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.planb-footer__nav a:hover {
+  color: var(--planb-color-accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.24em;
+}
+
+.planb-footer__meta {
+  padding-top: 20px;
+  border-top: var(--planb-border-soft);
+  font-size: 0.9rem;
+}
+
+@container (min-width: 24rem) {
+  .planb-logo-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
 }
 
 @media (min-width: 960px) {
@@ -542,12 +964,20 @@ h3 {
   }
 
   .planb-hero h1 {
-    max-width: 10ch;
+    max-width: 14ch;
   }
 
   .planb-lede {
     align-self: end;
     margin: 0 0 0 auto;
+  }
+
+  .planb-footer__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(22rem, 0.9fr);
+  }
+
+  .planb-footer__meta {
+    grid-column: 1 / -1;
   }
 }
 
@@ -565,16 +995,55 @@ h3 {
     margin-bottom: 1rem;
   }
 
+  .planb-site-header__inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .planb-site-nav ul {
+    justify-content: flex-start;
+  }
+
   .planb-panel {
     padding: 20px;
-    border-radius: 22px;
+    border-radius: 14px;
   }
 
   .planb-panel:first-child {
-    margin-top: -26px;
+    margin-top: 0;
   }
 
   .planb-grid {
     grid-template-columns: 1fr;
+  }
+
+  .planb-timeline__item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-left: 24px;
+  }
+
+  .planb-timeline__item::before {
+    inset-inline-start: 0.38rem;
+  }
+
+  .planb-timeline__item::after {
+    inset-inline-start: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planb-card,
+  .planb-button-link,
+  .planb-header-action,
+  .planb-theme-toggle {
+    transition: none;
+  }
+
+  .planb-card:hover,
+  .planb-button-link:hover,
+  .planb-header-action:hover,
+  .planb-theme-toggle:hover {
+    transform: none;
   }
 }

@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Placeholder website for Plan B Foundation GitHub Pages.",
+  "description": "Plan B Foundation website for open civic technology and digital infrastructure.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test"
   },
   "devDependencies": {
     "vite": "^7.3.1"

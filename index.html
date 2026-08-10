@@ -6,14 +6,21 @@
     <meta name="color-scheme" content="light dark" />
     <meta
       name="description"
-      content="Placeholder website for the Plan B Foundation"
+      content="Plan B Foundation: open proposals, civic technology, and reusable software for Lugano's digital infrastructure."
     />
-    <title>Plan B Foundation</title>
+    <link
+      rel="preload"
+      href="/src/theme/assets/front_hero_desktop_frame.jpg"
+      as="image"
+      type="image/jpeg"
+      fetchpriority="high"
+    />
+    <title>Plan B Foundation · Open civic technology</title>
     <script>
       {
         const colorScheme = localStorage.getItem("planb-color-scheme");
 
-        if (colorScheme) {
+        if (colorScheme === "light" || colorScheme === "dark") {
           document.querySelector('meta[name="color-scheme"]').content = colorScheme;
           document.documentElement.dataset.theme = colorScheme;
         }
