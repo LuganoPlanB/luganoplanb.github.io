@@ -16,7 +16,6 @@ const siteHeader = createPlanBSiteHeader({
   navItems: [
     { label: "Mandate", href: "#mandate" },
     { label: "Pillars", href: "#pillars" },
-    { label: "Participate", href: "#participate" },
     { label: "Public work", href: "#public-work" },
   ],
   action: { label: "Explore projects", href: foundationWebsite },
@@ -25,7 +24,7 @@ const siteHeader = createPlanBSiteHeader({
 const footer = createPlanBFooter({
   brand: "Plan B Foundation",
   summary:
-    "Public-interest research, open knowledge, and reusable technology for a sovereign and resilient digital Lugano.",
+    "Public-interest research, open knowledge, and reusable technology.",
   groups: [
     {
       title: "Explore",
@@ -44,7 +43,7 @@ const footer = createPlanBFooter({
       ],
     },
   ],
-  meta: "Learn, experiment, participate, scale, and replicate in the public interest.",
+  meta: "Contents in this website are protected by the International License Creative Commons Attribution-NonCommercial-ShareAlike 4.0",
 });
 
 const app = document.querySelector("#app");
