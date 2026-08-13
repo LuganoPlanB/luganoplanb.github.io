@@ -6,12 +6,40 @@ const mainSource = await readFile(new URL("../src/main.js", import.meta.url), "u
 const indexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
 
 test("site owns substantive foundation content rather than placeholder copy", () => {
-  assert.match(mainSource, /Open infrastructure for civic experiments/);
-  assert.match(mainSource, /Civic hacking/);
-  assert.match(mainSource, /Smart city tools/);
+  assert.match(mainSource, /Digital sovereignty, built in the public interest/);
+  assert.match(mainSource, /Lugano is the Living Lab/);
   assert.match(mainSource, /Lugano Improvement Proposals/);
   assert.doesNotMatch(mainSource, /coming soon|placeholder|example\.com/i);
   assert.doesNotMatch(indexSource, /placeholder/i);
+});
+
+test("site reflects the Phase II purpose, pillars, and implementation safeguards", () => {
+  for (const narrative of [
+    "Sovereign infrastructure",
+    "Research and innovation",
+    "A digital real economy",
+    "Resilience by design",
+    "Institutional infrastructure",
+    "Digital trade and commodities",
+    "Sovereign digital identity",
+    "Local AI and autonomous agents",
+    "A resilient digital city",
+    "Open and interoperable",
+    "Secure and private",
+    "Transparent and accountable",
+    "Ethical and sustainable",
+  ]) {
+    assert.match(mainSource, new RegExp(narrative));
+  }
+
+  assert.match(mainSource, /Learn, experiment, participate/);
+  assert.match(mainSource, /Replicate what works/);
+  assert.match(mainSource, /Education and applied research/);
+  assert.match(mainSource, /Plan ₿ Forum/);
+  assert.match(mainSource, /Digital Survival Kit/);
+  assert.match(mainSource, /Platform\s+Literacy Guide/);
+  assert.match(mainSource, /Digital Pact/);
+  assert.match(indexSource, /digital sovereignty and resilience/i);
 });
 
 test("site gathers the documented Plan B project portfolio", () => {

@@ -14,10 +14,10 @@ const githubOrganization = "https://github.com/LuganoPlanB";
 const siteHeader = createPlanBSiteHeader({
   brand: "Plan B Foundation",
   navItems: [
-    { label: "About", href: "#about" },
+    { label: "Mandate", href: "#mandate" },
+    { label: "Pillars", href: "#pillars" },
     { label: "Participate", href: "#participate" },
-    { label: "Knowledge", href: "#knowledge" },
-    { label: "Software", href: "#software" },
+    { label: "Public work", href: "#public-work" },
   ],
   action: { label: "Explore GitHub", href: githubOrganization },
 });
@@ -25,14 +25,14 @@ const siteHeader = createPlanBSiteHeader({
 const footer = createPlanBFooter({
   brand: "Plan B Foundation",
   summary:
-    "Open proposals, shared knowledge, and reusable software for Lugano's civic digital infrastructure.",
+    "Public-interest research, open knowledge, and reusable technology for a sovereign and resilient digital Lugano.",
   groups: [
     {
       title: "Explore",
       links: [
-        { label: "About", href: "#about" },
-        { label: "Knowledge", href: "#knowledge" },
-        { label: "Software", href: "#software" },
+        { label: "Mandate", href: "#mandate" },
+        { label: "Five pillars", href: "#pillars" },
+        { label: "Public work", href: "#public-work" },
       ],
     },
     {
@@ -44,7 +44,7 @@ const footer = createPlanBFooter({
       ],
     },
   ],
-  meta: "Built in the open with the reusable Plan B Vite theme.",
+  meta: "Learn, experiment, participate, scale, and replicate in the public interest.",
 });
 
 const app = document.querySelector("#app");
@@ -53,55 +53,139 @@ app.replaceChildren(
   createPlanBPageShell({
     siteHeader,
     header: createPlanBHeader({
-      eyebrow: "Lugano Plan B",
-      title: "Open infrastructure for civic experiments",
+      eyebrow: "Plan ₿ | Phase II · Lugano 2026–2030",
+      title: "Digital sovereignty, built in the public interest",
       lede:
-        "A shared home for proposals, public-interest technology, and open-source tools that help communities explore and build Lugano's digital future.",
+        "Plan B Foundation turns Lugano's ambition for resilient, interoperable digital infrastructure into applied research, open knowledge, and practical tools that people, institutions, academia, and businesses can shape together.",
     }),
     footer,
     mainContent: `
-      <section class="planb-panel site-intro" id="about">
+      <section class="planb-panel site-intro" id="mandate">
         <div class="planb-section-heading">
-          <p class="planb-eyebrow">About the foundation</p>
-          <h2>From public ideas to maintainable digital infrastructure.</h2>
+          <p class="planb-eyebrow">Our mandate</p>
+          <h2>A living lab for a city that can govern its digital future.</h2>
           <p>
-            Plan B Foundation brings civic discussion, technical exploration, and reusable
-            implementation together. The work is published openly so residents, builders,
-            researchers, and institutions can inspect it, question it, and contribute.
+            Plan B began by testing Bitcoin payments as a concrete urban use case. Its next
+            phase broadens that practical work to digital sovereignty and resilience: reducing
+            critical dependencies, strengthening operational continuity, and improving the
+            City's capacity to make informed decisions about its own digital transformation.
           </p>
         </div>
         <p class="site-intro__note">
-          This site gathers the foundation's public projects. Each repository remains the
-          authoritative source for its status, documentation, and contribution process.
+          Lugano is the Living Lab. The Foundation supports a public-interest space where the
+          City, citizens, academia, businesses, and technology partners can learn, test, and
+          co-create—without transferring public governance to a private actor.
         </p>
       </section>
 
-      <section class="planb-panel planb-grid" aria-label="Areas of work">
+      <section class="planb-panel planb-grid" aria-label="Purpose and scope">
         <article class="planb-card">
-          <h3>Open city knowledge</h3>
-          <p>Shared proposals and technical references make public digital choices easier to understand and improve.</p>
+          <h3>Sovereign infrastructure</h3>
+          <p>Develop modular, interoperable digital systems that reduce lock-in and support continuity of essential services.</p>
         </article>
         <article class="planb-card">
-          <h3>Civic hacking</h3>
-          <p>Small, inspectable prototypes help communities test ideas before they become long-lived infrastructure.</p>
+          <h3>Research and innovation</h3>
+          <p>Advance blockchain, AI, distributed systems, peer-to-peer technology, and deep tech with independent academic partners.</p>
         </article>
         <article class="planb-card">
-          <h3>Smart city tools</h3>
-          <p>Reusable building blocks support verifiable data, privacy-aware participation, and resilient services.</p>
+          <h3>A digital real economy</h3>
+          <p>Explore public services, trade, finance, and supply chains through useful, regulated, and verifiable applications.</p>
         </article>
         <article class="planb-card">
-          <h3>Community stewardship</h3>
-          <p>Versioned documents, open repositories, and reviewable releases keep knowledge useful beyond a single event.</p>
+          <h3>Resilience by design</h3>
+          <p>Raise the standard for cybersecurity, privacy, data protection, and operational preparedness across the local ecosystem.</p>
         </article>
+      </section>
+
+      <section class="planb-panel" id="pillars">
+        <div class="planb-section-heading">
+          <p class="planb-eyebrow">Five pillars of cooperation</p>
+          <h2>One program, from institutional rails to resilient urban services.</h2>
+          <p>
+            The Foundation's work is oriented by the five connected pillars of Plan ₿ Phase II.
+            Each begins with a concrete need and can advance through research, education,
+            prototypes, and carefully governed implementation.
+          </p>
+        </div>
+        <div class="planb-grid">
+          <article class="planb-card">
+            <p class="planb-card-kicker">Pillar I</p>
+            <h3>Institutional infrastructure</h3>
+            <p>Develop SwissLedger for digital assets, real-world tokenization, open-protocol research, and programmable settlement in controlled environments.</p>
+          </article>
+          <article class="planb-card">
+            <p class="planb-card-kicker">Pillar II</p>
+            <h3>Digital trade and commodities</h3>
+            <p>Position Lugano as a hub for regulated digital trade, traceable settlement, tokenized documentation, and automated trade flows.</p>
+          </article>
+          <article class="planb-card">
+            <p class="planb-card-kicker">Pillar III</p>
+            <h3>Sovereign digital identity</h3>
+            <p>Build voluntary, privacy-preserving identity, civic wallets, and zero-knowledge services for citizens, businesses, and institutions.</p>
+          </article>
+          <article class="planb-card">
+            <p class="planb-card-kicker">Pillar IV</p>
+            <h3>Local AI and autonomous agents</h3>
+            <p>Explore decentralized AI infrastructure and responsible agents that connect identity, services, and programmable payments.</p>
+          </article>
+          <article class="planb-card">
+            <p class="planb-card-kicker">Pillar V</p>
+            <h3>A resilient digital city</h3>
+            <p>Prototype distributed networks, storage, computing, cybersecurity, and privacy technologies for autonomous, dependable urban services.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="planb-panel" aria-labelledby="safeguards-title">
+        <div class="planb-section-heading">
+          <p class="planb-eyebrow">Principles and safeguards</p>
+          <h2 id="safeguards-title">How we build matters as much as what we build.</h2>
+          <p>
+            Every initiative must serve a measurable public benefit and comply with applicable
+            law. Pilots are assessed for impact, risk, benefit, sustainability, and fitness before
+            they scale; research remains scientifically independent.
+          </p>
+        </div>
+        <div class="planb-logo-grid">
+          <article class="planb-logo-card">
+            <div class="planb-logo-mark" aria-hidden="true">01</div>
+            <div>
+              <h3>Open and interoperable</h3>
+              <p>Prefer open standards, modular design, technological neutrality, and solutions that reduce lock-in.</p>
+            </div>
+          </article>
+          <article class="planb-logo-card">
+            <div class="planb-logo-mark" aria-hidden="true">02</div>
+            <div>
+              <h3>Secure and private</h3>
+              <p>Design for cybersecurity and data protection from the start, with safeguards proportionate to real risks.</p>
+            </div>
+          </article>
+          <article class="planb-logo-card">
+            <div class="planb-logo-mark" aria-hidden="true">03</div>
+            <div>
+              <h3>Transparent and accountable</h3>
+              <p>Define responsibilities, timelines, costs, reporting, and measurable outcomes appropriate to each initiative.</p>
+            </div>
+          </article>
+          <article class="planb-logo-card">
+            <div class="planb-logo-mark" aria-hidden="true">04</div>
+            <div>
+              <h3>Ethical and sustainable</h3>
+              <p>Act with integrity, honesty, fairness, and continuous improvement across social, economic, and environmental impacts.</p>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section class="planb-panel" id="participate">
         <div class="planb-section-heading">
           <p class="planb-eyebrow">Participate</p>
-          <h2>There is more than one way into the work.</h2>
+          <h2>Turn digital awareness into practical capability.</h2>
           <p>
-            Start with a proposal, examine the technology landscape, or contribute directly to
-            an implementation. The public repositories preserve the discussion and the result.
+            Join through a proposal, applied research, education, a workshop, or an open-source
+            implementation. Participation should make the technology and its governance easier
+            to understand—and leave behind tools others can use.
           </p>
         </div>
         <div class="planb-logo-grid">
@@ -109,74 +193,109 @@ app.replaceChildren(
             <div class="planb-logo-mark" aria-hidden="true">01</div>
             <div>
               <h3>Propose</h3>
-              <p>Use Lugano Improvement Proposals to describe a need, context, alternatives, and a reviewable path forward.</p>
+              <p>Describe the public need, affected people, alternatives, safeguards, and measurable result through a Lugano Improvement Proposal.</p>
             </div>
           </article>
           <article class="planb-logo-card">
             <div class="planb-logo-mark" aria-hidden="true">02</div>
             <div>
               <h3>Explore</h3>
-              <p>Use the technology radar to compare tools and practices before committing to an implementation.</p>
+              <p>Compare technologies, question dependencies, and build platform literacy before committing to an implementation.</p>
             </div>
           </article>
           <article class="planb-logo-card">
             <div class="planb-logo-mark" aria-hidden="true">03</div>
             <div>
-              <h3>Build and review</h3>
-              <p>Open-source repositories expose code, tests, releases, and operational constraints for practical collaboration.</p>
+              <h3>Experiment and learn</h3>
+              <p>Prototype in a controlled setting, measure impact and risk, and publish evidence, code, tutorials, and operating limits.</p>
             </div>
           </article>
         </div>
       </section>
 
+      <section class="planb-panel" aria-labelledby="ecosystem-title">
+        <div class="planb-section-heading">
+          <p class="planb-eyebrow">The ecosystem in practice</p>
+          <h2 id="ecosystem-title">Knowledge, enterprise, and public capability grow together.</h2>
+          <p>
+            Technology is only useful when people can understand it, institutions can govern it,
+            and the local economy can adopt it responsibly. The wider Plan B mandate therefore
+            connects infrastructure with education, convening, entrepreneurship, and public service.
+          </p>
+        </div>
+        <div class="planb-grid">
+          <article class="planb-card">
+            <h3>Education and applied research</h3>
+            <p>Work with universities, research centers, and local institutions on Bitcoin, open protocols, AI, privacy, cybersecurity, and digital governance.</p>
+          </article>
+          <article class="planb-card">
+            <h3>Entrepreneurship and adoption</h3>
+            <p>Help startups, established businesses, and public administrations turn sound research into services for Lugano and solutions with wider relevance.</p>
+          </article>
+          <article class="planb-card">
+            <h3>Dialogue and international exchange</h3>
+            <p>Use the annual Plan ₿ Forum, public events, workshops, and open repositories to bring local experience into a global conversation.</p>
+          </article>
+          <article class="planb-card">
+            <h3>Responsible local infrastructure</h3>
+            <p>Explore peer-to-peer finance, efficient settlement, public-service technology, and energy-aware infrastructure with legal, social, and environmental sustainability in view.</p>
+          </article>
+        </div>
+        <p class="site-intro__note">
+          Practical outputs may include a regularly updated Digital Survival Kit, a Platform
+          Literacy Guide, and a Digital Pact with measurable commitments for citizens,
+          businesses, institutions, and public administration.
+        </p>
+      </section>
+
       <section class="planb-panel" aria-labelledby="working-loop-title">
         <div class="planb-section-heading">
-          <p class="planb-eyebrow">Working loop</p>
-          <h2 id="working-loop-title">A transparent path from question to reusable result.</h2>
+          <p class="planb-eyebrow">Living Lab method</p>
+          <h2 id="working-loop-title">Learn, experiment, participate—then scale what proves its value.</h2>
         </div>
         <ol class="planb-timeline" aria-label="Foundation working loop">
           <li class="planb-timeline__item">
-            <span class="site-timeline-step">Listen</span>
+            <span class="site-timeline-step">Learn</span>
             <div>
-              <h3>Frame the public need</h3>
-              <p>Describe the people, constraints, and decisions involved before selecting technology.</p>
+              <h3>Build shared understanding</h3>
+              <p>Frame the public need, strengthen digital skills, and examine governance and technical choices before selecting a solution.</p>
             </div>
           </li>
           <li class="planb-timeline__item">
-            <span class="site-timeline-step">Discuss</span>
+            <span class="site-timeline-step">Experiment</span>
             <div>
-              <h3>Make alternatives visible</h3>
-              <p>Versioned proposals and open review leave a durable explanation of why a direction was chosen.</p>
+              <h3>Prototype with safeguards</h3>
+              <p>Start small, define responsibilities, and assess evidence, risk, compliance, security, and benefit in a real operating context.</p>
             </div>
           </li>
           <li class="planb-timeline__item">
-            <span class="site-timeline-step">Prototype</span>
+            <span class="site-timeline-step">Participate</span>
             <div>
-              <h3>Test the smallest useful implementation</h3>
-              <p>Working software and reproducible tests turn assumptions into evidence that others can inspect.</p>
+              <h3>Review in the open</h3>
+              <p>Invite citizens, institutions, academia, and businesses to question results and improve the work through dialogue and contribution.</p>
             </div>
           </li>
           <li class="planb-timeline__item">
-            <span class="site-timeline-step">Share</span>
+            <span class="site-timeline-step">Scale</span>
             <div>
-              <h3>Publish knowledge with the code</h3>
-              <p>Documentation, releases, and operational boundaries make a result reusable beyond its original team.</p>
+              <h3>Replicate what works</h3>
+              <p>When a pilot demonstrates value, sustainability, and compliance, publish a modular result the City and other communities can adapt.</p>
             </div>
           </li>
         </ol>
       </section>
 
-      <section class="planb-panel" id="knowledge">
+      <section class="planb-panel" id="public-work">
         <div class="planb-section-heading">
           <p class="planb-eyebrow">Open knowledge</p>
-          <h2>Documents for decisions, learning, and reuse.</h2>
-          <p>These living resources connect civic questions with technical choices and implementation detail.</p>
+          <h2>Public records for decisions, learning, and reuse.</h2>
+          <p>These living resources turn participation into durable knowledge and connect the five pillars with practical technical choices.</p>
         </div>
         <div class="planb-publication-grid">
           <article class="planb-publication-card">
             <p class="planb-card-kicker">Public process · Versioned</p>
             <h3>Lugano Improvement Proposals</h3>
-            <p>Concise documents used to propose, discuss, and track improvements to Lugano's civic digital infrastructure and related public processes.</p>
+            <p>Reviewable documents for needs, alternatives, safeguards, and improvements to Lugano's digital infrastructure and public processes.</p>
             <dl class="planb-meta-list">
               <div>
                 <dt>Format</dt>
@@ -192,7 +311,7 @@ app.replaceChildren(
           <article class="planb-publication-card">
             <p class="planb-card-kicker">Living reference · Maintained</p>
             <h3>Technology Radar</h3>
-            <p>A structured, reviewable view of technologies and practices, organized into rings and quadrants from repository-owned data.</p>
+            <p>A structured view of technologies and practices that helps teams compare maturity, dependencies, and strategic fit before adoption.</p>
             <dl class="planb-meta-list">
               <div>
                 <dt>Format</dt>
@@ -211,10 +330,10 @@ app.replaceChildren(
       <section class="planb-panel" id="software">
         <div class="planb-section-heading">
           <p class="planb-eyebrow">Open-source software</p>
-          <h2>Building blocks for verifiable and resilient services.</h2>
+          <h2>Working software for sovereign and resilient services.</h2>
           <p>
-            Each project links to its source repository, where current readiness, limitations,
-            releases, and operating instructions are documented.
+            These projects turn the pillars into inspectable experiments. Each repository is the
+            authoritative source for readiness, limitations, releases, and operating instructions.
           </p>
         </div>
         <div class="planb-software-grid">
@@ -254,8 +373,8 @@ app.replaceChildren(
       <section class="planb-panel site-callout" aria-labelledby="contribute-title">
         <div class="planb-section-heading">
           <p class="planb-eyebrow">Contribute in public</p>
-          <h2 id="contribute-title">Read, question, propose, or build.</h2>
-          <p>Open an issue when something is unclear, review an improvement proposal, or contribute code and documentation through the repository where the work lives.</p>
+          <h2 id="contribute-title">Help Lugano learn by doing.</h2>
+          <p>Question an assumption, review a proposal, contribute research or code, improve a tutorial, or help test whether a pilot delivers a safe and measurable public benefit.</p>
         </div>
         <div class="planb-action-row">
           <a class="planb-button-link" href="https://github.com/LuganoPlanB/LIPs">Start with a proposal</a>
