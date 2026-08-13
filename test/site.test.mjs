@@ -4,6 +4,10 @@ import { readFile } from "node:fs/promises";
 
 const mainSource = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
 const indexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const themeDomainSource = await readFile(
+  new URL("../src/theme/domain.js", import.meta.url),
+  "utf8",
+);
 
 test("site owns substantive foundation content rather than placeholder copy", () => {
   assert.match(mainSource, /Digital sovereignty, built in the public interest/);
@@ -42,7 +46,7 @@ test("site reflects the Phase II purpose, pillars, and implementation safeguards
   assert.match(indexSource, /digital sovereignty and resilience/i);
 });
 
-test("site gathers the documented Plan B project portfolio", () => {
+test("site links the Plan B project portfolio through the foundation domain", () => {
   for (const repository of [
     "LIPs",
     "tech-radar",
@@ -52,8 +56,12 @@ test("site gathers the documented Plan B project portfolio", () => {
     "replicore",
     "vite-theme",
   ]) {
-    assert.match(mainSource, new RegExp(`https://github\\.com/LuganoPlanB/${repository}`));
+    assert.match(mainSource, new RegExp(`https://plan-b\\.foundation/${repository}`));
   }
+
+  assert.doesNotMatch(mainSource, /https?:\/\/(?:www\.)?github\.com\/LuganoPlanB/i);
+  assert.doesNotMatch(themeDomainSource, /https?:\/\/(?:www\.)?github\.com\/LuganoPlanB/i);
+  assert.doesNotMatch(mainSource, /https?:\/\/luganoplanb\.github\.io/i);
 });
 
 test("site uses complete theme chrome and content patterns", () => {

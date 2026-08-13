@@ -13,7 +13,7 @@ export function createDefaultPlanBThemeContent() {
         { label: "Collections", href: "#collections" },
         { label: "Actions", href: "#actions" },
       ],
-      action: { label: "View source", href: "https://github.com/LuganoPlanB/vite-theme" },
+      action: { label: "View project", href: "https://plan-b.foundation/vite-theme" },
     },
     header: {
       eyebrow: "Theme specimen",
@@ -38,8 +38,8 @@ export function createDefaultPlanBThemeContent() {
           title: "Theme",
           links: [
             { label: "Actions", href: "#actions" },
-            { label: "GitHub", href: "https://github.com/LuganoPlanB/vite-theme" },
-            { label: "Readme", href: "https://github.com/LuganoPlanB/vite-theme#readme" },
+            { label: "Project", href: "https://plan-b.foundation/vite-theme" },
+            { label: "Readme", href: "https://plan-b.foundation/vite-theme#readme" },
           ],
         },
       ],

@@ -9,7 +9,7 @@ import {
   initializePlanBThemeToggle,
 } from "./theme/index.js";
 
-const githubOrganization = "https://github.com/LuganoPlanB";
+const foundationWebsite = "https://plan-b.foundation";
 
 const siteHeader = createPlanBSiteHeader({
   brand: "Plan B Foundation",
@@ -19,7 +19,7 @@ const siteHeader = createPlanBSiteHeader({
     { label: "Participate", href: "#participate" },
     { label: "Public work", href: "#public-work" },
   ],
-  action: { label: "Explore GitHub", href: githubOrganization },
+  action: { label: "Explore projects", href: foundationWebsite },
 });
 
 const footer = createPlanBFooter({
@@ -38,9 +38,9 @@ const footer = createPlanBFooter({
     {
       title: "Contribute",
       links: [
-        { label: "Improvement proposals", href: "https://github.com/LuganoPlanB/LIPs" },
-        { label: "Technology radar", href: "https://github.com/LuganoPlanB/tech-radar" },
-        { label: "GitHub organization", href: githubOrganization },
+        { label: "Improvement proposals", href: "https://plan-b.foundation/LIPs" },
+        { label: "Technology radar", href: "https://plan-b.foundation/tech-radar" },
+        { label: "All projects", href: foundationWebsite },
       ],
     },
   ],
@@ -306,7 +306,7 @@ app.replaceChildren(
                 <dd>Issues and pull requests</dd>
               </div>
             </dl>
-            <a class="planb-text-link" href="https://github.com/LuganoPlanB/LIPs">Browse the proposals</a>
+            <a class="planb-text-link" href="https://plan-b.foundation/LIPs">Browse the proposals</a>
           </article>
           <article class="planb-publication-card">
             <p class="planb-card-kicker">Living reference · Maintained</p>
@@ -322,7 +322,7 @@ app.replaceChildren(
                 <dd>Versioned YAML data</dd>
               </div>
             </dl>
-            <a class="planb-text-link" href="https://github.com/LuganoPlanB/tech-radar">Explore the radar source</a>
+            <a class="planb-text-link" href="https://plan-b.foundation/tech-radar">Explore the radar</a>
           </article>
         </div>
       </section>
@@ -341,31 +341,31 @@ app.replaceChildren(
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">SF</div><p class="planb-card-kicker">Developer toolchain</p></div>
             <h3>SwissLedger Foundry</h3>
             <p>A SwissLedger-focused distribution of Forge, Cast, Anvil, and Chisel for building, testing, and interacting with Solidity contracts.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://github.com/LuganoPlanB/swissledger-foundry">View project</a><a class="planb-text-link" href="https://github.com/LuganoPlanB/swissledger-foundry#readme">Read documentation</a></div>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-foundry">View project</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-foundry#readme">Read documentation</a></div>
           </article>
           <article class="planb-software-card">
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">SM</div><p class="planb-card-kicker">Verifiable sets</p></div>
             <h3>SwissLedger Merkle</h3>
             <p>An on-chain active-root registry and local client for verifying membership in StandardMerkleTree-compatible sets.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://github.com/LuganoPlanB/swissledger-merkle">View project</a><a class="planb-text-link" href="https://github.com/LuganoPlanB/swissledger-merkle#readme">Read documentation</a></div>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-merkle">View project</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-merkle#readme">Read documentation</a></div>
           </article>
           <article class="planb-software-card">
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">AS</div><p class="planb-card-kicker">Privacy-aware membership</p></div>
             <h3>SwissLedger AnonSet</h3>
             <p>A Semaphore-based on-chain group registry and client for reusable or replay-protected zero-knowledge membership proofs.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://github.com/LuganoPlanB/swissledger-anonset">View project</a><a class="planb-text-link" href="https://github.com/LuganoPlanB/swissledger-anonset#readme">Understand proof semantics</a></div>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-anonset">View project</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-anonset#readme">Understand proof semantics</a></div>
           </article>
           <article class="planb-software-card">
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">RC</div><p class="planb-card-kicker">Resilient storage</p></div>
             <h3>Replicore</h3>
             <p>A multi-node key-value service built on Hypercore and Hyperbee, with Raft leadership and append-only replication.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://github.com/LuganoPlanB/replicore">View project</a><a class="planb-text-link" href="https://github.com/LuganoPlanB/replicore#readme">Review operating boundaries</a></div>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/replicore">View project</a><a class="planb-text-link" href="https://plan-b.foundation/replicore#readme">Review operating boundaries</a></div>
           </article>
           <article class="planb-software-card">
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">VT</div><p class="planb-card-kicker">Shared web design</p></div>
             <h3>Plan B Vite Theme</h3>
             <p>A framework-independent visual shell with CSS tokens, page helpers, responsive content patterns, and light and dark themes.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://github.com/LuganoPlanB/vite-theme">View project</a><a class="planb-text-link" href="https://luganoplanb.github.io/vite-theme/">Open the component showcase</a></div>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/vite-theme">View project</a><a class="planb-text-link" href="https://plan-b.foundation/vite-theme/">Open the component showcase</a></div>
           </article>
         </div>
       </section>
@@ -377,8 +377,8 @@ app.replaceChildren(
           <p>Question an assumption, review a proposal, contribute research or code, improve a tutorial, or help test whether a pilot delivers a safe and measurable public benefit.</p>
         </div>
         <div class="planb-action-row">
-          <a class="planb-button-link" href="https://github.com/LuganoPlanB/LIPs">Start with a proposal</a>
-          <a class="planb-text-link" href="https://github.com/LuganoPlanB">Browse all repositories</a>
+          <a class="planb-button-link" href="https://plan-b.foundation/LIPs">Start with a proposal</a>
+          <a class="planb-text-link" href="https://plan-b.foundation">Browse all projects</a>
         </div>
       </section>
     `,
