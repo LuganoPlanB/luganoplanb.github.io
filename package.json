@@ -8,9 +8,15 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test",
+    "test:design": "node scripts/check-design.mjs"
   },
   "devDependencies": {
+    "css-select": "7.0.0",
+    "css-tree": "3.2.1",
+    "domutils": "4.0.2",
+    "htmlparser2": "12.0.0",
+    "impeccable": "3.6.0",
     "vite": "^7.3.1"
   }
 }
