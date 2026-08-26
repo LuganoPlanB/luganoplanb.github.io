@@ -7,7 +7,7 @@
   max-width: 72ch;
   margin: 0;
   padding: 1rem 1.15rem;
-  border-inline-start: 3px solid var(--planb-color-highlight);
+  border-inline-start: 1px solid var(--planb-color-highlight);
   background: color-mix(in srgb, var(--planb-color-highlight) 9%, transparent);
   color: var(--planb-color-text-soft);
 }
@@ -32,11 +32,21 @@
   text-transform: uppercase;
 }
 
+.planb-software-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 @media (min-width: 760px) {
   .site-intro,
   .site-callout {
     grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 0.75fr);
     align-items: end;
+  }
+}
+
+@media (max-width: 720px) {
+  .planb-software-grid {
+    grid-template-columns: 1fr;
   }
 }
 

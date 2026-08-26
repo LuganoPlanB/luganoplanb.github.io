@@ -260,6 +260,11 @@ body {
   min-height: 100%;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--planb-color-highlight) 48%, var(--planb-color-canvas));
+  color: var(--planb-color-text);
+}
+
 *,
 *::before,
 *::after {
@@ -629,16 +634,6 @@ h3 {
   box-shadow: var(--planb-card-shadow);
   position: relative;
   overflow: hidden;
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
-}
-
-.planb-card:hover {
-  border-color: color-mix(in srgb, var(--planb-color-accent) 36%, transparent);
-  box-shadow: var(--planb-card-shadow-hover);
-  transform: translateY(-2px);
 }
 
 .planb-card p:last-child {
@@ -854,6 +849,12 @@ h3 {
   transform: translateY(-1px);
 }
 
+.planb-header-action:active,
+.planb-theme-toggle:active,
+.planb-button-link:active {
+  transform: translateY(0);
+}
+
 .planb-text-link {
   color: var(--planb-color-accent-strong);
 }
@@ -996,8 +997,13 @@ h3 {
   }
 
   .planb-site-header__inner {
-    align-items: flex-start;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .planb-site-nav {
+    grid-column: 1 / -1;
   }
 
   .planb-site-nav ul {
@@ -1033,14 +1039,12 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .planb-card,
   .planb-button-link,
   .planb-header-action,
   .planb-theme-toggle {
     transition: none;
   }
 
-  .planb-card:hover,
   .planb-button-link:hover,
   .planb-header-action:hover,
   .planb-theme-toggle:hover {

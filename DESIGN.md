@@ -209,7 +209,7 @@ The timeline uses a thin blue rail and compact gradient nodes. Labels remain typ
 
 ### Editorial Note
 
-The site-specific note uses a 3px Commons Gold inline rule, a 9% gold-tinted ground, and the shared soft-text color. It may support context or caveats, but must not become an alert style or promotional banner.
+The site-specific note uses a subtle 1px Commons Gold inline rule, a 9% gold-tinted ground, and the shared soft-text color. It may support context or caveats, but must not become an alert style or promotional banner.
 
 ## Do's and Don'ts
 
@@ -228,4 +228,3 @@ The site-specific note uses a 3px Commons Gold inline rule, a 9% gold-tinted gro
 - **Don't** mimic bureaucracy with dense formality, anonymous institutional blue, rigid document chrome, or passive language.
 - **Don't** turn the system into marketing with oversized claims, ornamental statistics, or conversion-pattern clutter.
 - **Don't** let cyan, violet, pink, gold, coral, and blue all compete independently in one composition.
-

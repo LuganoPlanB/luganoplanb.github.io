@@ -11,10 +11,17 @@ const themeDomainSource = await readFile(
 
 test("site owns substantive foundation content rather than placeholder copy", () => {
   assert.match(mainSource, /Digital sovereignty, built in the public interest/);
-  assert.match(mainSource, /Lugano is the Living Lab/);
+  assert.match(mainSource, /A city that can govern its digital future/);
   assert.match(mainSource, /Lugano Improvement Proposals/);
   assert.doesNotMatch(mainSource, /coming soon|placeholder|example\.com/i);
   assert.doesNotMatch(indexSource, /placeholder/i);
+});
+
+test("site-specific styles load after the shared theme", () => {
+  assert.ok(
+    mainSource.indexOf('import "./theme/theme.css";') <
+      mainSource.indexOf('import "./style.css";'),
+  );
 });
 
 test("site reflects the Phase II purpose, pillars, and implementation safeguards", () => {
@@ -28,21 +35,19 @@ test("site reflects the Phase II purpose, pillars, and implementation safeguards
     "Sovereign digital identity",
     "Local AI and autonomous agents",
     "A resilient digital city",
-    "Open and interoperable",
-    "Secure and private",
-    "Transparent and accountable",
-    "Ethical and sustainable",
+    "Open",
+    "Safe",
+    "Scale",
   ]) {
     assert.match(mainSource, new RegExp(narrative));
   }
 
   assert.match(mainSource, /Learn, experiment, participate/);
   assert.match(mainSource, /Replicate what works/);
-  assert.match(mainSource, /Education and applied research/);
-  assert.match(mainSource, /Plan ₿ Forum/);
-  assert.match(mainSource, /Digital Survival Kit/);
-  assert.match(mainSource, /Platform\s+Literacy Guide/);
-  assert.match(mainSource, /Digital Pact/);
+  assert.match(mainSource, /Lugano Improvement Proposals/);
+  assert.match(mainSource, /Technology Radar/);
+  assert.match(mainSource, /SwissLedger Foundry/);
+  assert.match(mainSource, /Replicore/);
   assert.match(indexSource, /digital sovereignty and resilience/i);
 });
 
@@ -54,7 +59,6 @@ test("site links the Plan B project portfolio through the foundation domain", ()
     "swissledger-merkle",
     "swissledger-anonset",
     "replicore",
-    "vite-theme",
   ]) {
     assert.match(mainSource, new RegExp(`https://plan-b\\.foundation/${repository}`));
   }
@@ -62,6 +66,17 @@ test("site links the Plan B project portfolio through the foundation domain", ()
   assert.doesNotMatch(mainSource, /https?:\/\/(?:www\.)?github\.com\/LuganoPlanB/i);
   assert.doesNotMatch(themeDomainSource, /https?:\/\/(?:www\.)?github\.com\/LuganoPlanB/i);
   assert.doesNotMatch(mainSource, /https?:\/\/luganoplanb\.github\.io/i);
+});
+
+test("primary navigation and safeguard labels remain usable", () => {
+  assert.match(mainSource, /action: \{ label: "Explore projects", href: "#software" \}/);
+  assert.match(mainSource, /<section class="planb-panel" id="software">/);
+
+  for (const label of ["Open", "Safe", "Scale"]) {
+    assert.match(mainSource, new RegExp(`<h3 class="planb-logo-mark">${label}</h3>`));
+  }
+
+  assert.doesNotMatch(mainSource, /<div class="planb-logo-mark" aria-hidden="true">(?:Open|Safe|Scale)<\/div>/);
 });
 
 test("site uses complete theme chrome and content patterns", () => {

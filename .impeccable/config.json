@@ -1,3 +1,27 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/theme/theme.css"
+        ],
+        "createdAt": "2026-08-26T07:35:05.447Z",
+        "reason": "user confirmed the restrained neon gradient treatment on the white-first theme"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "src/theme/theme.css"
+        ],
+        "createdAt": "2026-08-26T07:37:09.321Z",
+        "reason": "documented incumbent typography in DESIGN.md; polish preserves the established visual identity"
+      }
+    ]
+  }
 }

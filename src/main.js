@@ -1,5 +1,5 @@
-import "./style.css";
 import "./theme/theme.css";
+import "./style.css";
 
 import {
   createPlanBFooter,
@@ -9,8 +9,6 @@ import {
   initializePlanBThemeToggle,
 } from "./theme/index.js";
 
-const foundationWebsite = "https://plan-b.foundation";
-
 const siteHeader = createPlanBSiteHeader({
   brand: "Plan B Foundation",
   navItems: [
@@ -18,7 +16,7 @@ const siteHeader = createPlanBSiteHeader({
     { label: "Pillars", href: "#pillars" },
     { label: "Public work", href: "#public-work" },
   ],
-  action: { label: "Explore projects", href: foundationWebsite },
+  action: { label: "Explore projects", href: "#software" },
 });
 
 const footer = createPlanBFooter({
@@ -39,11 +37,10 @@ const footer = createPlanBFooter({
       links: [
         { label: "Improvement proposals", href: "https://plan-b.foundation/LIPs" },
         { label: "Technology radar", href: "https://plan-b.foundation/tech-radar" },
-        // { label: "All projects", href: foundationWebsite },
       ],
     },
   ],
-  meta: "Contents in this website are protected by the International License Creative Commons Attribution-NonCommercial-ShareAlike 4.0",
+  meta: "Content is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.",
 });
 
 const app = document.querySelector("#app");
@@ -154,91 +151,25 @@ app.replaceChildren(
         </div>
         <div class="planb-logo-grid">
           <article class="planb-logo-card">
-            <div class="planb-logo-mark" aria-hidden="true">Open</div>
+            <h3 class="planb-logo-mark">Open</h3>
             <div>
               <p>Prefer open standards, modular design, technological neutrality, and solutions that reduce lock-in.</p>
             </div>
           </article>
           <article class="planb-logo-card">
-            <div class="planb-logo-mark" aria-hidden="true">Safe</div>
+            <h3 class="planb-logo-mark">Safe</h3>
             <div>
               <p>Design for privacy and cybersecurity from the start, with safeguards proportionate to real risks.</p>
             </div>
           </article>
           <article class="planb-logo-card">
-            <div class="planb-logo-mark" aria-hidden="true">Scale</div>
+            <h3 class="planb-logo-mark">Scale</h3>
             <div>
-              <p>Strategies based on real numbers and objective evaluations and measurable outcomes across social, economic and environmental impact.
+              <p>Use real data, objective evaluation, and measurable outcomes across social, economic, and environmental impact.</p>
             </div>
           </article>
         </div>
       </section>
-<!--
-      <section class="planb-panel" id="participate">
-        <div class="planb-section-heading">
-          <p class="planb-eyebrow">Participate</p>
-          <h2>Turn digital awareness into practical capability.</h2>
-          <p>
-            Join through a proposal, applied research, education, a workshop, or an open-source
-            implementation. Participation should make the technology and its governance easier
-            to understand—and leave behind tools others can use.
-          </p>
-        </div>
-        <div class="planb-logo-grid">
-          <article class="planb-logo-card">
-            <div class="planb-logo-mark" aria-hidden="true">01</div>
-            <div>
-              <h3>Propose</h3>
-              <p>Describe the public need, affected people, alternatives, safeguards, and measurable result through a Lugano Improvement Proposal.</p>
-            </div>
-          </article>
-          <article class="planb-logo-card">
-            <div class="planb-logo-mark" aria-hidden="true">02</div>
-            <div>
-              <h3>Explore</h3>
-              <p>Compare technologies, question dependencies, and build platform literacy before committing to an implementation.</p>
-            </div>
-          </article>
-          <article class="planb-logo-card">
-            <div class="planb-logo-mark" aria-hidden="true">03</div>
-            <div>
-              <h3>Experiment and learn</h3>
-              <p>Prototype in a controlled setting, measure impact and risk, and publish evidence, code, tutorials, and operating limits.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="planb-panel" aria-labelledby="ecosystem-title">
-        <div class="planb-section-heading">
-          <p class="planb-eyebrow">The ecosystem in practice</p>
-          <h2 id="ecosystem-title">Knowledge, enterprise, and public capability grow together.</h2>
-          <p>
-            Technology is only useful when people can understand it, institutions can govern it,
-            and the local economy can adopt it responsibly. The wider Plan B mandate therefore
-            connects infrastructure with education, convening, entrepreneurship, and public service.
-          </p>
-        </div>
-        <div class="planb-grid">
-          <article class="planb-card">
-            <h3>Education and applied research</h3>
-            <p>Work with universities, research centers, and local institutions on Bitcoin, open protocols, AI, privacy, cybersecurity, and digital governance.</p>
-          </article>
-          <article class="planb-card">
-            <h3>Entrepreneurship and adoption</h3>
-            <p>Help startups, established businesses, and public administrations turn sound research into services for Lugano and solutions with wider relevance.</p>
-          </article>
-          <article class="planb-card">
-            <h3>Dialogue and international exchange</h3>
-            <p>Use the annual Plan ₿ Forum, public events, workshops, and open repositories to bring local experience into a global conversation.</p>
-          </article>
-          <article class="planb-card">
-            <h3>Responsible local infrastructure</h3>
-            <p>Explore peer-to-peer finance, efficient settlement, public-service technology, and energy-aware infrastructure with legal, social, and environmental sustainability in view.</p>
-          </article>
-        </div>
-      </section>
--->
 
       <section class="planb-panel" aria-labelledby="working-loop-title">
         <div class="planb-section-heading">
