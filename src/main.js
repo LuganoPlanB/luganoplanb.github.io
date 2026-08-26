@@ -30,8 +30,8 @@ function createSiteHero(headerContent, images) {
   media.setAttribute("role", "group");
   media.setAttribute("aria-label", "Lugano in context");
   action.className = "planb-button-link site-hero__action";
-  action.href = "#software";
-  action.textContent = "Explore projects";
+  action.href = "#mandate";
+  action.textContent = "Understand the work";
 
   for (const selector of [".planb-eyebrow", "h1", ".planb-lede"]) {
     copy.append(hero.querySelector(selector));
@@ -65,7 +65,7 @@ const siteHeader = createPlanBSiteHeader({
     { label: "Pillars", href: "#pillars" },
     { label: "Public work", href: "#public-work" },
   ],
-  action: { label: "Explore projects", href: "#software" },
+  action: { label: "Understand the work", href: "#mandate" },
 });
 
 const footer = createPlanBFooter({

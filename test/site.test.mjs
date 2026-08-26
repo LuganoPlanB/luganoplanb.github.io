@@ -69,7 +69,7 @@ test("site links the Plan B project portfolio through the foundation domain", ()
 });
 
 test("primary navigation and safeguard labels remain usable", () => {
-  assert.match(mainSource, /action: \{ label: "Explore projects", href: "#software" \}/);
+  assert.match(mainSource, /action: \{ label: "Understand the work", href: "#mandate" \}/);
   assert.match(mainSource, /<section class="planb-panel site-projects" id="software">/);
 
   for (const label of ["Open", "Safe", "Scale"]) {

@@ -75,6 +75,26 @@
   object-position: center;
 }
 
+.planb-main h2 {
+  color: var(--planb-color-accent-strong);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.planb-panel::before {
+  display: none;
+}
+
+.planb-main .planb-button-link,
+.planb-main .planb-text-link {
+  min-height: 2.75rem;
+}
+
+.planb-main .planb-text-link {
+  display: inline-flex;
+  align-items: center;
+}
+
 .site-intro {
   display: grid;
   gap: 28px;
@@ -197,6 +217,11 @@
 
   .site-project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-project-grid > .planb-software-card:first-child .planb-meta-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
 }
 
