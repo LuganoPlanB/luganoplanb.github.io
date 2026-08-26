@@ -9,6 +9,55 @@ import {
   initializePlanBThemeToggle,
 } from "./theme/index.js";
 
+const heroImages = [
+  {
+    src: new URL("./theme/assets/front_hero_desktop_frame.jpg", import.meta.url).href,
+    alt: "Aerial view of central Lugano with the orange Plan B marker.",
+  },
+];
+
+/** Creates the site-specific hero composition with an extensible civic image stage. */
+function createSiteHero(headerContent, images) {
+  const hero = createPlanBHeader(headerContent);
+  const inner = hero.querySelector(".planb-hero__inner");
+  const copy = document.createElement("div");
+  const media = document.createElement("div");
+  const action = document.createElement("a");
+
+  hero.classList.add("site-hero");
+  copy.className = "site-hero__copy";
+  media.className = "site-hero__media";
+  media.setAttribute("role", "group");
+  media.setAttribute("aria-label", "Lugano in context");
+  action.className = "planb-button-link site-hero__action";
+  action.href = "#software";
+  action.textContent = "Explore projects";
+
+  for (const selector of [".planb-eyebrow", "h1", ".planb-lede"]) {
+    copy.append(hero.querySelector(selector));
+  }
+  copy.append(action);
+
+  images.forEach((item, index) => {
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+
+    figure.className = "site-hero__image";
+    image.src = item.src;
+    image.alt = item.alt;
+    image.decoding = "async";
+    image.loading = index === 0 ? "eager" : "lazy";
+    image.fetchPriority = index === 0 ? "high" : "auto";
+    figure.append(image);
+    media.append(figure);
+  });
+
+  inner.prepend(copy);
+  inner.append(media);
+
+  return hero;
+}
+
 const siteHeader = createPlanBSiteHeader({
   brand: "Plan B Foundation",
   navItems: [
@@ -48,12 +97,15 @@ const app = document.querySelector("#app");
 app.replaceChildren(
   createPlanBPageShell({
     siteHeader,
-    header: createPlanBHeader({
-      eyebrow: "Plan ₿ | Phase II · Lugano 2026–2030",
-      title: "Digital sovereignty, built in the public interest",
-      lede:
-        "Plan B Foundation turns Lugano's ambition for resilient, interoperable digital infrastructure into applied research, open knowledge, and practical tools that people, institutions, academia, and businesses can shape together.",
-    }),
+    header: createSiteHero(
+      {
+        eyebrow: "Plan ₿ | Phase II · Lugano 2026–2030",
+        title: "Digital sovereignty, built in the public interest",
+        lede:
+          "Plan B Foundation turns Lugano's ambition for resilient, interoperable digital infrastructure into applied research, open knowledge, and practical tools that people, institutions, academia, and businesses can shape together.",
+      },
+      heroImages,
+    ),
     footer,
     mainContent: `
       <section class="planb-panel site-intro" id="mandate">
@@ -79,25 +131,24 @@ app.replaceChildren(
           learn, test, and co-create.
 
         </p>
-      </section>
-
-      <section class="planb-panel planb-grid" aria-label="Purpose and scope">
-        <article class="planb-card">
-          <h3>Sovereign infrastructure</h3>
-          <p>Develop modular, interoperable digital systems that reduce lock-in and support continuity of essential services.</p>
-        </article>
-        <article class="planb-card">
-          <h3>Research and innovation</h3>
-          <p>Advance blockchain, AI, distributed systems, peer-to-peer technology, and deep tech with independent academic partners.</p>
-        </article>
-        <article class="planb-card">
-          <h3>A digital real economy</h3>
-          <p>Explore public services, trade, finance, and supply chains through useful, regulated, and verifiable applications.</p>
-        </article>
-        <article class="planb-card">
-          <h3>Resilience by design</h3>
-          <p>Raise the standard for cybersecurity, privacy, data protection, and operational preparedness across the local ecosystem.</p>
-        </article>
+        <div class="site-purpose-grid" aria-label="Purpose and scope">
+          <article class="site-purpose-item">
+            <h3>Sovereign infrastructure</h3>
+            <p>Develop modular, interoperable digital systems that reduce lock-in and support continuity of essential services.</p>
+          </article>
+          <article class="site-purpose-item">
+            <h3>Research and innovation</h3>
+            <p>Advance blockchain, AI, distributed systems, peer-to-peer technology, and deep tech with independent academic partners.</p>
+          </article>
+          <article class="site-purpose-item">
+            <h3>A digital real economy</h3>
+            <p>Explore public services, trade, finance, and supply chains through useful, regulated, and verifiable applications.</p>
+          </article>
+          <article class="site-purpose-item">
+            <h3>Resilience by design</h3>
+            <p>Raise the standard for cybersecurity, privacy, data protection, and operational preparedness across the local ecosystem.</p>
+          </article>
+        </div>
       </section>
 
       <section class="planb-panel" id="pillars">
@@ -250,39 +301,92 @@ app.replaceChildren(
         </div>
       </section>
 
-      <section class="planb-panel" id="software">
+      <section class="planb-panel site-projects" id="software">
         <div class="planb-section-heading">
           <p class="planb-eyebrow">Free and open-source software</p>
-          <h2>Reliable components for the City's Operating System.</h2>
+          <h2>Open tools for public-interest digital infrastructure.</h2>
           <p>
-            These projects turn the pillars into inspectable experiments. Each repository is the
-            authoritative source for readiness, limitations, releases, and operating instructions.
+            These projects explore building blocks for verifiable, privacy-preserving, and
+            resilient public services. Start with the civic question, then follow a project for
+            its implementation details.
           </p>
         </div>
-        <div class="planb-software-grid">
+        <div class="planb-software-grid site-project-grid">
           <article class="planb-software-card">
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">SF</div><p class="planb-card-kicker">Developer toolchain</p></div>
             <h3>SwissLedger Foundry</h3>
-            <p>A SwissLedger-focused distribution of Forge, Cast, Anvil, and Chisel for building, testing, and interacting with Solidity contracts.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-foundry">View project</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-foundry#readme">Read documentation</a></div>
+            <dl class="planb-meta-list">
+              <div>
+                <dt>Public need</dt>
+                <dd>Teams need a safe way to test smart-contract services before deployment.</dd>
+              </div>
+              <div>
+                <dt>Civic value</dt>
+                <dd>Shared tooling makes experiments easier to inspect, repeat, and compare.</dd>
+              </div>
+              <div>
+                <dt>Technical approach</dt>
+                <dd>A SwissLedger distribution of Forge, Cast, Anvil, and Chisel for Solidity development.</dd>
+              </div>
+            </dl>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-foundry">Explore SwissLedger Foundry</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-foundry#readme">Read technical documentation</a></div>
           </article>
           <article class="planb-software-card">
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">SM</div><p class="planb-card-kicker">Verifiable sets</p></div>
             <h3>Merkle contracts</h3>
-            <p>On-chain active-root registry and local client for verifying membership in MerkleTree sets.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-merkle">View project</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-merkle#readme">Read documentation</a></div>
+            <dl class="planb-meta-list">
+              <div>
+                <dt>Public need</dt>
+                <dd>Services sometimes need to verify that a record belongs to an approved set.</dd>
+              </div>
+              <div>
+                <dt>Civic value</dt>
+                <dd>Verifiable membership supports consistent checks without copying the full set into every service.</dd>
+              </div>
+              <div>
+                <dt>Technical approach</dt>
+                <dd>An active-root registry and local client verify membership in Merkle tree sets.</dd>
+              </div>
+            </dl>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-merkle">Explore Merkle contracts</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-merkle#readme">Read technical documentation</a></div>
           </article>
           <article class="planb-software-card">
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">AS</div><p class="planb-card-kicker">ZK membership</p></div>
             <h3>AnonSet contracts</h3>
-            <p>On-chain group registry for reusable and replay-protected zero-knowledge membership proofs.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-anonset">View project</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-anonset#readme">Understand proof semantics</a></div>
+            <dl class="planb-meta-list">
+              <div>
+                <dt>Public need</dt>
+                <dd>A service may need to confirm eligibility without learning a person's identity.</dd>
+              </div>
+              <div>
+                <dt>Civic value</dt>
+                <dd>Privacy-preserving proofs can separate participation from unnecessary disclosure.</dd>
+              </div>
+              <div>
+                <dt>Technical approach</dt>
+                <dd>An on-chain group registry supports reusable, replay-protected zero-knowledge membership proofs.</dd>
+              </div>
+            </dl>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/swissledger-anonset">Explore AnonSet contracts</a><a class="planb-text-link" href="https://plan-b.foundation/swissledger-anonset#readme">Read technical documentation</a></div>
           </article>
           <article class="planb-software-card">
             <div class="planb-software-card__header"><div class="planb-logo-mark" aria-hidden="true">RC</div><p class="planb-card-kicker">Resilient storage</p></div>
             <h3>Replicore</h3>
-            <p>A multi-node key-value service built on Hypercore and Hyperbee, with Raft leadership and append-only replication.</p>
-            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/replicore">View project</a><a class="planb-text-link" href="https://plan-b.foundation/replicore#readme">Review operating boundaries</a></div>
+            <dl class="planb-meta-list">
+              <div>
+                <dt>Public need</dt>
+                <dd>Local digital services should continue when one storage node is unavailable.</dd>
+              </div>
+              <div>
+                <dt>Civic value</dt>
+                <dd>Replicated data reduces dependence on a single machine and supports recovery.</dd>
+              </div>
+              <div>
+                <dt>Technical approach</dt>
+                <dd>A multi-node key-value service uses Hypercore, Hyperbee, Raft leadership, and append-only replication.</dd>
+              </div>
+            </dl>
+            <div class="planb-action-row"><a class="planb-button-link" href="https://plan-b.foundation/replicore">Explore Replicore</a><a class="planb-text-link" href="https://plan-b.foundation/replicore#readme">Read technical documentation</a></div>
           </article>
         </div>
       </section>

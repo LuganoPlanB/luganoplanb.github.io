@@ -70,7 +70,7 @@ test("site links the Plan B project portfolio through the foundation domain", ()
 
 test("primary navigation and safeguard labels remain usable", () => {
   assert.match(mainSource, /action: \{ label: "Explore projects", href: "#software" \}/);
-  assert.match(mainSource, /<section class="planb-panel" id="software">/);
+  assert.match(mainSource, /<section class="planb-panel site-projects" id="software">/);
 
   for (const label of ["Open", "Safe", "Scale"]) {
     assert.match(mainSource, new RegExp(`<h3 class="planb-logo-mark">${label}</h3>`));
@@ -104,4 +104,29 @@ test("document metadata prioritizes the CSS hero image", () => {
   assert.match(indexSource, /rel="preload"/);
   assert.match(indexSource, /front_hero_desktop_frame\.jpg/);
   assert.match(indexSource, /fetchpriority="high"/);
+});
+
+test("site layout supports a civic image set and a lead project", () => {
+  assert.match(mainSource, /const heroImages = \[/);
+  assert.match(mainSource, /function createSiteHero\(headerContent, images\)/);
+  assert.match(mainSource, /class="planb-software-grid site-project-grid"/);
+  assert.match(mainSource, /class="site-purpose-grid"/);
+});
+
+test("project stories lead with civic purpose and name their destinations", () => {
+  for (const label of ["Public need", "Civic value", "Technical approach"]) {
+    assert.match(mainSource, new RegExp(`<dt>${label}</dt>`));
+  }
+
+  for (const action of [
+    "Explore SwissLedger Foundry",
+    "Explore Merkle contracts",
+    "Explore AnonSet contracts",
+    "Explore Replicore",
+  ]) {
+    assert.match(mainSource, new RegExp(`>${action}</a>`));
+  }
+
+  assert.doesNotMatch(mainSource, />View project</);
+  assert.doesNotMatch(mainSource, /City's Operating System/);
 });
