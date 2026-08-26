@@ -22,6 +22,7 @@
 
 .site-hero__copy {
   display: grid;
+  min-width: 0;
   align-content: center;
   justify-items: start;
 }
@@ -44,6 +45,7 @@
 
 .site-hero__media {
   display: grid;
+  min-width: 0;
   grid-auto-columns: 88%;
   grid-auto-flow: column;
   gap: 12px;
@@ -75,24 +77,8 @@
   object-position: center;
 }
 
-.planb-main h2 {
-  color: var(--planb-color-accent-strong);
-  background: none;
-  -webkit-text-fill-color: currentColor;
-}
-
 .planb-panel::before {
   display: none;
-}
-
-.planb-main .planb-button-link,
-.planb-main .planb-text-link {
-  min-height: 2.75rem;
-}
-
-.planb-main .planb-text-link {
-  display: inline-flex;
-  align-items: center;
 }
 
 .site-intro {

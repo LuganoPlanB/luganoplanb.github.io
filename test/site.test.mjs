@@ -8,6 +8,10 @@ const themeDomainSource = await readFile(
   new URL("../src/theme/domain.js", import.meta.url),
   "utf8",
 );
+const themeStyleSource = await readFile(
+  new URL("../src/theme/theme.css", import.meta.url),
+  "utf8",
+);
 
 test("site owns substantive foundation content rather than placeholder copy", () => {
   assert.match(mainSource, /Digital sovereignty, built in the public interest/);
@@ -129,4 +133,15 @@ test("project stories lead with civic purpose and name their destinations", () =
 
   assert.doesNotMatch(mainSource, />View project</);
   assert.doesNotMatch(mainSource, /City's Operating System/);
+});
+
+test("vendored theme preserves accessible interaction and reflow contracts", () => {
+  assert.match(themeStyleSource, /--planb-color-focus: var\(--planb-color-neon-violet\)/);
+  assert.match(themeStyleSource, /outline: 2px solid var\(--planb-color-focus\)/);
+  assert.match(themeStyleSource, /minmax\(min\(18rem, 100%\), 1fr\)/);
+  assert.match(themeStyleSource, /\.planb-site-nav a \{[\s\S]*?min-width: 2\.75rem/);
+  assert.match(themeStyleSource, /\.planb-button-link \{[\s\S]*?min-height: 2\.75rem/);
+  assert.match(themeStyleSource, /\.planb-footer__nav a \{[\s\S]*?min-height: 2\.75rem/);
+  assert.match(themeStyleSource, /\.planb-page-shell \{[\s\S]*?overflow-wrap: anywhere/);
+  assert.doesNotMatch(themeStyleSource, /outline: 2px solid var\(--planb-color-neon-cyan\)/);
 });

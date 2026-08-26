@@ -21,6 +21,11 @@
         ],
         "createdAt": "2026-08-26T07:37:09.321Z",
         "reason": "documented incumbent typography in DESIGN.md; polish preserves the established visual identity"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-08-26T16:00:14.506Z"
       }
     ]
   }

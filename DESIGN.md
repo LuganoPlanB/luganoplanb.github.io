@@ -99,14 +99,14 @@ components:
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
     padding: "0.62rem 0.95rem"
-    height: "2.5rem"
+    height: "2.75rem"
   button-secondary:
     backgroundColor: "{colors.panel}"
     textColor: "{colors.lugano-night}"
     typography: "{typography.label}"
     rounded: "{rounded.pill}"
     padding: "0.58rem 0.9rem"
-    height: "2.5rem"
+    height: "2.75rem"
   card:
     backgroundColor: "{colors.cool-canvas}"
     textColor: "{colors.civic-ink}"
@@ -182,7 +182,7 @@ Dark mode switches the canvas to Dark Canvas (`#171717`), panels to warm black (
 ### Hierarchy
 
 - **Display** (800, fluid display scale, 1.08): short hero statements, balanced to roughly 14–15 characters per line where the layout permits.
-- **Headline** (800, fluid headline scale, 1.12): section propositions and primary content divisions, often carrying the shared heading gradient.
+- **Headline** (800, fluid headline scale, 1.12): section propositions and primary content divisions in solid Lugano Night or the dark-theme foreground.
 - **Title** (700, fluid title scale, 1.15): card and timeline titles with compact line spacing.
 - **Body** (400, base text scale, 1.6): explanatory prose, generally constrained to 40–56rem for readable measure.
 - **Label** (800, compact label scale, 0.08em tracking, uppercase): eyebrows, kickers, metadata, and short process markers.
@@ -224,10 +224,10 @@ Lede backplates use 10px corners; cards use gently rounded 12px corners; major p
 
 ### Buttons
 
-- **Shape:** compact pill controls with a minimum height of 2.5rem.
+- **Shape:** compact pill controls with a minimum height of 2.75rem for a 44px default interaction target.
 - **Primary:** Lugano Night ground with Warm Canvas text and 0.62rem by 0.95rem padding.
 - **Secondary:** Quiet Panel ground, blue-tinted border, and Lugano Night text.
-- **Hover / Focus:** lift by 1px, strengthen the blue signal, and use a 2px Network Cyan focus outline with 3px offset.
+- **Hover / Focus:** lift by 1px, retain an AA-compliant dark action ground, and use a 2px Assembly Violet focus outline with 3px offset.
 
 ### Cards / Containers
 
@@ -239,7 +239,7 @@ Lede backplates use 10px corners; cards use gently rounded 12px corners; major p
 
 ### Navigation
 
-Navigation is a flexible, wrapping row of compact bold links. The brand uses a small electric gradient dot; the principal action is a bordered pill. Links move from softened Civic Ink to Lugano Night on hover, with the common cyan focus treatment.
+Navigation is a flexible, wrapping row of compact bold links. The brand uses a small electric gradient dot; the principal action is a bordered pill. Links move from softened Civic Ink to Lugano Night on hover, with the common violet focus treatment.
 
 ### Hero
 
