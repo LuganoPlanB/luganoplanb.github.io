@@ -12,6 +12,11 @@ colors:
   cool-canvas: "#f3f9ff"
   panel: "#fcfcfc"
   civic-ink: "#030b20"
+  civic-mist: "#b0d3f1"
+  civic-coral: "#e15364"
+  bitcoin-orange: "#f7931a"
+  dark-canvas: "#171717"
+  shadow-black: "#000000"
 typography:
   display:
     fontFamily: "Inter, Segoe UI, Arial, sans-serif"
@@ -39,7 +44,43 @@ typography:
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "0.08em"
+  navigation:
+    fontFamily: "Inter, Segoe UI, Arial, sans-serif"
+    fontSize: "0.92rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  action:
+    fontFamily: "Inter, Segoe UI, Arial, sans-serif"
+    fontSize: "0.88rem"
+    fontWeight: 800
+    lineHeight: 1.2
+  lede:
+    fontFamily: "Inter, Segoe UI, Arial, sans-serif"
+    fontSize: "clamp(1rem, 2vw, 1.35rem)"
+    fontWeight: 400
+    lineHeight: 1.5
+  kicker:
+    fontFamily: "Inter, Segoe UI, Arial, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 800
+    lineHeight: 1.2
+  mark:
+    fontFamily: "Inter, Segoe UI, Arial, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 800
+    lineHeight: 1.2
+  metadata:
+    fontFamily: "Inter, Segoe UI, Arial, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 800
+    lineHeight: 1.2
+  code:
+    fontFamily: "Consolas, SFMono-Regular, monospace"
+    fontSize: "0.9em"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
+  lede: "10px"
   card: "12px"
   panel: "16px"
   mark: "14px"
@@ -121,8 +162,10 @@ The palette uses navy and blue for durable structure, gold for selective emphasi
 - **Cool Canvas** (`cool-canvas`): the secondary ground and cool atmospheric layer.
 - **Quiet Panel** (`panel`): the light surface for cards and controls.
 - **Civic Ink** (`civic-ink`): the primary light-theme text color.
+- **Civic Mist** (`civic-mist`): the pale blue atmospheric layer used through documented opacity steps.
+- **Dark Canvas** (`dark-canvas`) and **Shadow Black** (`shadow-black`): structural dark-mode depth tokens.
 
-Dark mode switches the canvas to charcoal (`#171717`), panels to warm black (`#211d1d`), primary text to white, Civic Sky to Civic Coral (`#e15364`), and Commons Gold to Bitcoin Orange (`#f7931a`). The electric cyan, violet, and pink remain stable so focus and identity survive the mode change.
+Dark mode switches the canvas to Dark Canvas (`#171717`), panels to warm black (`#211d1d`), primary text to white, Civic Sky to Civic Coral (`#e15364`), and Commons Gold to Bitcoin Orange (`#f7931a`). The electric cyan, violet, and pink remain stable so focus and identity survive the mode change.
 
 **The White Commons Rule.** New surfaces begin in the light theme unless the host product or user preference explicitly selects dark mode.
 
@@ -143,6 +186,9 @@ Dark mode switches the canvas to charcoal (`#171717`), panels to warm black (`#2
 - **Title** (700, fluid title scale, 1.15): card and timeline titles with compact line spacing.
 - **Body** (400, base text scale, 1.6): explanatory prose, generally constrained to 40–56rem for readable measure.
 - **Label** (800, compact label scale, 0.08em tracking, uppercase): eyebrows, kickers, metadata, and short process markers.
+- **Supporting UI steps** (`0.75rem`, `0.78rem`, `0.88rem`, `0.9rem`, `0.92rem`): metadata, kickers, compact actions, marks, and navigation respectively.
+- **Lede** (`clamp(1rem, 2vw, 1.35rem)`, 1.5): responsive introductory copy.
+- **Code** (`0.9em`, 1.5): code fragments only, using Consolas or SFMono-Regular.
 
 **The Weight Before Ornament Rule.** Establish hierarchy through size, weight, spacing, and measure before adding gradient text or decorative effects.
 
@@ -170,7 +216,7 @@ Depth is lightly layered and ambient. Panels combine a cool tonal shift, a faint
 
 ## Shapes
 
-Cards use gently rounded 12px corners; major panels use 16px; small identity marks use 14px; actions and status controls use full pill geometry. Borders are thin and blue-tinted in light mode, neutral and low-contrast in dark mode. Circular gradient dots and short masked gradient bars are the recurring signature geometry.
+Lede backplates use 10px corners; cards use gently rounded 12px corners; major panels use 16px; small identity marks use 14px; actions and status controls use full pill geometry. Borders are thin and blue-tinted in light mode, neutral and low-contrast in dark mode. Circular gradient dots and short masked gradient bars are the recurring signature geometry.
 
 **The Rounded, Not Soft Rule.** Corners make technical surfaces approachable, but silhouettes remain precise and compact rather than inflated or playful.
 

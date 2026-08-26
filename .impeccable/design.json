@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-26T09:37:21+02:00",
+  "generatedAt": "2026-08-26T10:12:00+02:00",
   "title": "Design System: Plan B Foundation Website",
   "extensions": {
     "colorMeta": {
@@ -13,14 +13,26 @@
       "warm-canvas": { "role": "neutral", "displayName": "Warm Canvas", "canonical": "#fffefa", "tonalRamp": ["#292824", "#514f49", "#79766e", "#a19e94", "#c9c6bd", "#e6e3dc", "#fffefa", "#ffffff"] },
       "cool-canvas": { "role": "neutral", "displayName": "Cool Canvas", "canonical": "#f3f9ff", "tonalRamp": ["#111c25", "#243846", "#395568", "#5b7486", "#869dab", "#b6c7d3", "#dce9f1", "#f3f9ff"] },
       "panel": { "role": "neutral", "displayName": "Quiet Panel", "canonical": "#fcfcfc", "tonalRamp": ["#262626", "#4d4d4d", "#747474", "#9b9b9b", "#c2c2c2", "#dedede", "#f0f0f0", "#fcfcfc"] },
-      "civic-ink": { "role": "neutral", "displayName": "Civic Ink", "canonical": "#030b20", "tonalRamp": ["#030b20", "#111b33", "#26314a", "#46516a", "#6e7890", "#9fa7b8", "#cfd3dc", "#f3f4f7"] }
+      "civic-ink": { "role": "neutral", "displayName": "Civic Ink", "canonical": "#030b20", "tonalRamp": ["#030b20", "#111b33", "#26314a", "#46516a", "#6e7890", "#9fa7b8", "#cfd3dc", "#f3f4f7"] },
+      "civic-mist": { "role": "support", "displayName": "Civic Mist", "canonical": "#b0d3f1", "tonalRamp": ["rgba(176, 211, 241, 0.2)", "rgba(176, 211, 241, 0.34)", "rgba(176, 211, 241, 0.45)", "rgba(176, 211, 241, 0.9)", "#b0d3f1"] },
+      "civic-coral": { "role": "dark-accent", "displayName": "Civic Coral", "canonical": "#e15364", "tonalRamp": ["rgba(225, 83, 100, 0.16)", "rgba(225, 83, 100, 0.18)", "rgba(225, 83, 100, 0.22)", "#e15364"] },
+      "bitcoin-orange": { "role": "dark-highlight", "displayName": "Bitcoin Orange", "canonical": "#f7931a", "tonalRamp": ["rgba(247, 147, 26, 0.12)", "rgba(247, 147, 26, 0.18)", "rgba(247, 147, 26, 0.22)", "rgba(247, 147, 26, 0.5)", "#f7931a"] },
+      "dark-canvas": { "role": "dark-neutral", "displayName": "Dark Canvas", "canonical": "#171717", "tonalRamp": ["#171717", "rgba(23, 23, 23, 0.98)"] },
+      "shadow-black": { "role": "shadow", "displayName": "Shadow Black", "canonical": "#000000", "tonalRamp": ["rgba(0, 0, 0, 0.12)", "rgba(0, 0, 0, 0.22)", "rgba(0, 0, 0, 0.28)", "rgba(0, 0, 0, 0.42)", "rgba(0, 0, 0, 0.45)", "rgba(0, 0, 0, 0.7)", "rgba(0, 0, 0, 0.92)", "#000000"] }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Short hero statements with decisive civic authority." },
       "headline": { "displayName": "Headline", "purpose": "Section propositions and primary content divisions." },
       "title": { "displayName": "Title", "purpose": "Card, timeline, and collection titles." },
       "body": { "displayName": "Body", "purpose": "Approachable explanatory prose with a measured line length." },
-      "label": { "displayName": "Label", "purpose": "Eyebrows, kickers, metadata, and compact process markers." }
+      "label": { "displayName": "Label", "purpose": "Eyebrows and compact process markers." },
+      "navigation": { "displayName": "Navigation", "purpose": "Compact primary and footer navigation." },
+      "action": { "displayName": "Action", "purpose": "Compact high-emphasis controls." },
+      "lede": { "displayName": "Lede", "purpose": "Responsive introductory copy." },
+      "kicker": { "displayName": "Kicker", "purpose": "Compact card category labels." },
+      "mark": { "displayName": "Mark", "purpose": "Short text inside identity marks." },
+      "metadata": { "displayName": "Metadata", "purpose": "Dense structured labels." },
+      "code": { "displayName": "Code", "purpose": "Code fragments only." }
     },
     "shadows": [
       { "name": "panel-ambient", "value": "0 18px 44px rgba(8, 41, 82, 0.08), 0 1px 0 rgba(255, 255, 255, 0.84) inset", "purpose": "Separate major sections from the page without floating them." },
