@@ -33,7 +33,7 @@ const sectionId = (region) => ({
 </script>
 
 <template>
-  <header id="site-header" class="planb-site-header">
+  <header id="site-header" class="planb-site-header" role="banner">
     <div class="planb-site-header__inner">
       <a class="planb-site-brand" :href="links[0].href">{{ header.heading }}</a>
       <nav class="planb-site-nav" aria-label="Primary">
@@ -47,7 +47,7 @@ const sectionId = (region) => ({
   </header>
 
   <main id="content" class="planb-home" tabindex="-1">
-    <div id="hero" class="planb-hero site-hero" aria-labelledby="hero-title">
+    <div id="hero" class="planb-hero site-hero" role="region" aria-labelledby="hero-title">
       <div class="planb-hero__overlay" aria-hidden="true"></div>
       <div class="planb-hero__inner">
         <div class="site-hero__copy">
@@ -81,7 +81,7 @@ const sectionId = (region) => ({
     </section>
   </main>
 
-  <footer class="planb-footer" aria-label="Footer">
+  <footer class="planb-footer" role="contentinfo" aria-label="Footer">
     <div class="planb-footer__inner">
       <h2>{{ footer.heading }}</h2>
       <p>{{ footer.copy[0] }}</p>

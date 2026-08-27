@@ -2,9 +2,9 @@
   color-scheme: light dark;
   --vp-font-family-base: var(--planb-font-family, "Inter", "Segoe UI", Arial, sans-serif);
   --vp-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --vp-c-brand-1: var(--planb-color-accent, #4f97e9);
-  --vp-c-brand-2: var(--planb-color-accent, #4f97e9);
-  --vp-c-brand-3: var(--planb-color-accent, #4f97e9);
+  --vp-c-brand-1: #0757a0;
+  --vp-c-brand-2: #0b67b8;
+  --vp-c-brand-3: #1878c9;
   --vp-c-bg: var(--planb-color-canvas, #fffefa);
   --vp-c-bg-alt: var(--planb-color-canvas-alt, #f3f9ff);
   --vp-c-bg-soft: var(--planb-color-panel-strong, #f3f8fd);

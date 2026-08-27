@@ -1,26 +1,43 @@
 # Plan B Foundation GitHub Pages
 
-Vite website for `luganoplanb.github.io`, gathering the Plan B Foundation's
+VitePress site for `luganoplanb.github.io`, gathering the Plan B Foundation's
 public mission, participation paths, knowledge resources, and open-source
-projects. It uses a vendored copy of the shared Plan B Vite theme.
+projects. It consumes a pinned shared Plan B theme package.
 
 ## Commands
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm test
+npm run test:design
 npm run build
-npm run docs:dev
-npm run docs:build
-npm run docs:preview
+npm run preview
 ```
 
-The legacy Vite homepage remains the default build until the later cutover.
-The parallel VitePress source root is `docs/`: VitePress owns routing, local
-search, appearance state, and document chrome; `lugano-planb-vite-theme` owns
-shared presentation tokens, assets, and component styling; this repository
-owns Foundation content and the custom homepage composition.
+`npm run build` writes the deployable site to `docs/.vitepress/dist`. The
+GitHub Pages workflow runs `npm ci`, tests, design checks, and that build before
+uploading exactly this directory. Pull requests build and test only; deployment
+continues to be reserved for non-PR events on the root-domain site.
+
+## Directory map and architecture
+
+- `docs/index.md` and `docs/.vitepress/theme/components/HomePage.vue` own the
+  custom public homepage.
+- `docs/foundation/`, `docs/projects/`, `docs/publications/`, and
+  `docs/participate/` own the Markdown information architecture.
+- `docs/.vitepress/config.mjs` owns root-domain routing, metadata, navigation,
+  search, and VitePress configuration; `docs/.vitepress/theme/` owns only
+  site-specific layout and CSS adaptation.
+- `docs/public/` contains stable public assets. `test/fixtures/` records the
+  homepage preservation contract; `scripts/` holds build and rendered-contract
+  checks.
+
+VitePress owns routing, local search, appearance state, and document chrome.
+`lugano-planb-vite-theme` owns reusable presentation tokens, assets, and
+component styling. This repository owns Foundation editorial content and the
+custom homepage composition. Keep substantive content here; do not copy it
+into the shared theme.
 
 ## Shared theme release status
 
@@ -33,7 +50,8 @@ When updating the shared theme, replace the archive URL only with an exact,
 reviewed commit archive, run `npm install --package-lock-only`, then verify
 `npm ci` from a clean directory and import both `lugano-planb-vite-theme` and
 `lugano-planb-vite-theme/theme.css`. Do not use moving tags, `latest`, sibling
-paths, or copied theme sources.
+paths, or copied theme sources. Run `npm test`, `npm run test:design`, and
+`npm run build` before opening the update for review.
 
 ## Content ownership
 

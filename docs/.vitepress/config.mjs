@@ -9,6 +9,7 @@ export default defineConfig({
   cleanUrls: true,
   appearance: true,
   head: [
+    ["meta", { name: "viewport", content: "width=device-width, initial-scale=1" }],
     ["meta", { name: "color-scheme", content: "light dark" }],
     ["meta", { name: "theme-color", content: "#ffffff" }],
     ["link", { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }],
