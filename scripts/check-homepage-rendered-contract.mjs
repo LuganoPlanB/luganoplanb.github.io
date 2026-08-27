@@ -59,6 +59,15 @@ try {
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     toggle: document.querySelector("[data-planb-theme-toggle]") && { label: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-label"), target: document.querySelector("[data-planb-theme-toggle]").dataset.themeTarget, checked: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-checked") },
     links: [...document.querySelectorAll("a")].map((link) => ({ label: link.textContent.trim(), href: link.getAttribute("href") })),
+    composition: {
+      purposes: document.querySelectorAll(".site-purpose-item").length,
+      pillars: document.querySelectorAll(".planb-card").length,
+      safeguards: document.querySelectorAll(".planb-logo-card").length,
+      timeline: document.querySelectorAll(".planb-timeline__item").length,
+      publications: document.querySelectorAll(".planb-publication-card").length,
+      software: document.querySelectorAll(".planb-software-card").length,
+      callout: document.querySelectorAll(".site-callout").length,
+    },
   }));
 
   assert.equal(rendered.title, contract.title);
@@ -74,6 +83,7 @@ try {
   assert.equal(rendered.toggle.target, "dark");
   assert.equal(rendered.toggle.label, "Switch to dark mode");
   assert.equal(rendered.toggle.checked, "false");
+  assert.deepEqual(rendered.composition, { purposes: 4, pillars: 5, safeguards: 3, timeline: 4, publications: 2, software: 4, callout: 1 });
   assert.doesNotMatch(rendered.text, /placeholder|coming soon/i);
 
   const normalizedText = rendered.text.replace(/\s+/g, " ").trim();

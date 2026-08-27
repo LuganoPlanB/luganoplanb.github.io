@@ -13,7 +13,7 @@
     "docs:preview": "vitepress preview docs",
     "test": "node --test",
     "test:homepage-contract": "node scripts/check-homepage-rendered-contract.mjs docs/.vitepress/dist",
-    "test:release": "node scripts/check-production-release.mjs docs/.vitepress/dist",
+    "test:release": "npm run test:homepage-contract && node scripts/check-production-release.mjs docs/.vitepress/dist",
     "test:design": "node scripts/check-design.mjs"
   },
   "devDependencies": {
@@ -23,6 +23,7 @@
     "domutils": "4.0.2",
     "htmlparser2": "12.0.0",
     "impeccable": "3.6.0",
+    "puppeteer": "25.9.0",
     "vitepress": "1.6.4"
   },
   "dependencies": {

@@ -58,6 +58,18 @@ html[data-theme="dark"] {
   outline-offset: 3px;
 }
 
+.planb-not-found {
+  width: min(100% - 48px, 44rem);
+  margin-inline: auto;
+  padding-block: clamp(5rem, 15vw, 10rem);
+  text-align: center;
+}
+
+.planb-not-found p {
+  margin: 1rem auto 2rem;
+  max-width: 48ch;
+}
+
 .VPDoc .vp-doc :is(pre, table) {
   max-inline-size: 100%;
 }

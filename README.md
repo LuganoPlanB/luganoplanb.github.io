@@ -12,6 +12,7 @@ npm run dev
 npm test
 npm run test:design
 npm run build
+npm run test:release
 npm run preview
 ```
 
@@ -52,6 +53,15 @@ reviewed commit archive, run `npm install --package-lock-only`, then verify
 `lugano-planb-vite-theme/theme.css`. Do not use moving tags, `latest`, sibling
 paths, or copied theme sources. Run `npm test`, `npm run test:design`, and
 `npm run build` before opening the update for review.
+
+## Rollback
+
+The last production implementation before the VitePress cutover is commit
+`17a94097b1c4f0fda44e430ce6beb1aa214b921a`. If the migration must be rolled
+back, revert the cutover commits to restore that tree, then run its documented
+clean install, test, design, and production-build gates before redeploying. Do
+not mix the legacy `dist/` artifact with the VitePress
+`docs/.vitepress/dist/` upload path.
 
 ## Content ownership
 
