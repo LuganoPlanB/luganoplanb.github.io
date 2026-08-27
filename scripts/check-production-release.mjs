@@ -4,6 +4,7 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, normalize, resolve } from "node:path";
 import axe from "axe-core";
 import puppeteer from "puppeteer";
+import { puppeteerLaunchOptions } from "./puppeteer-launch-options.mjs";
 
 const output = resolve(process.argv[2] || "docs/.vitepress/dist");
 const mime = { ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".jpg": "image/jpeg", ".svg": "image/svg+xml" };
@@ -23,7 +24,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const browser = await puppeteer.launch({ headless: true });
+const browser = await puppeteer.launch(puppeteerLaunchOptions());
 try {
   const pages = ["/", "/foundation/", "/projects/", "/publications/", "/participate/", "/branding/", "/404.html"];
   const checkedInternalUrls = new Set();

@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, normalize, resolve } from "node:path";
 import puppeteer from "puppeteer";
+import { puppeteerLaunchOptions } from "./puppeteer-launch-options.mjs";
 
 const buildDirectory = resolve(process.argv[2] || "dist");
 const contract = JSON.parse(
@@ -25,7 +26,7 @@ const server = createServer(async (request, response) => {
 await new Promise((resolveServer) => server.listen(0, "127.0.0.1", resolveServer));
 const port = server.address().port;
 const url = `http://127.0.0.1:${port}/`;
-const browser = await puppeteer.launch({ headless: true });
+const browser = await puppeteer.launch(puppeteerLaunchOptions());
 
 try {
   const page = await browser.newPage();
