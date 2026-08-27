@@ -45,6 +45,12 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Install browser for production checks
+        run: npx puppeteer browsers install chrome
+
+      - name: Run semantic, browser, accessibility, and route release gate
+        run: npm run test:release
+
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
@@ -53,7 +59,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: docs/.vitepress/dist
 
   deploy:
     name: Deploy

@@ -5,18 +5,28 @@
   "type": "module",
   "description": "Plan B Foundation website for open civic technology and digital infrastructure.",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs && node scripts/check-vitepress-build.mjs",
+    "preview": "vitepress preview docs",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs && node scripts/check-vitepress-build.mjs",
+    "docs:preview": "vitepress preview docs",
     "test": "node --test",
+    "test:homepage-contract": "node scripts/check-homepage-rendered-contract.mjs docs/.vitepress/dist",
+    "test:release": "npm run test:homepage-contract && node scripts/check-production-release.mjs docs/.vitepress/dist",
     "test:design": "node scripts/check-design.mjs"
   },
   "devDependencies": {
     "css-select": "7.0.0",
+    "axe-core": "4.10.3",
     "css-tree": "3.2.1",
     "domutils": "4.0.2",
     "htmlparser2": "12.0.0",
     "impeccable": "3.6.0",
-    "vite": "^7.3.1"
+    "puppeteer": "25.9.0",
+    "vitepress": "1.6.4"
+  },
+  "dependencies": {
+    "lugano-planb-vite-theme": "https://github.com/LuganoPlanB/vite-theme/archive/b969923b3407fb85a46cf45a8e18385d239cf79e.tar.gz"
   }
 }
