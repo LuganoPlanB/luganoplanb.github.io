@@ -124,6 +124,7 @@ const toggleAppearance = () => { isDark.value = !isDark.value; };
       <p>{{ footer.copy[0] }}</p>
       <nav class="planb-footer__nav" aria-label="Footer">
         <a v-for="link in links.slice(17)" :key="`${link.label}-${link.href}`" :href="link.href">{{ link.label }}</a>
+        <a href="/branding/">Brand guide</a>
       </nav>
       <small>{{ footer.copy.at(-1) }}</small>
     </div>

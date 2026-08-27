@@ -25,7 +25,7 @@ await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const browser = await puppeteer.launch({ headless: true });
 try {
-  const pages = ["/", "/foundation/", "/projects/", "/publications/", "/participate/", "/404.html"];
+  const pages = ["/", "/foundation/", "/projects/", "/publications/", "/participate/", "/branding/", "/404.html"];
   const checkedInternalUrls = new Set();
   for (const width of [1440, 768, 390]) {
     for (const route of pages) {

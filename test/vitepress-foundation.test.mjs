@@ -23,6 +23,7 @@ test("VitePress uses the root domain, current metadata, local search, and favico
     assert.match(config, new RegExp(`text: "${route[0].toUpperCase()}${route.slice(1)}"`));
     assert.match(config, new RegExp(`link: "/${route}/"`));
   }
+  assert.match(config, /text: "Brand guide", link: "\/branding\/"/);
   await access(new URL("../docs/public/favicon.svg", import.meta.url));
 });
 

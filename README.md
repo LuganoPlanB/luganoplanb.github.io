@@ -26,7 +26,8 @@ continues to be reserved for non-PR events on the root-domain site.
 - `docs/index.md` and `docs/.vitepress/theme/components/HomePage.vue` own the
   custom public homepage.
 - `docs/foundation/`, `docs/projects/`, `docs/publications/`, and
-  `docs/participate/` own the Markdown information architecture.
+  `docs/participate/` own the public information architecture;
+  `docs/branding/` owns the living Foundation brand guide.
 - `docs/.vitepress/config.mjs` owns root-domain routing, metadata, navigation,
   search, and VitePress configuration; `docs/.vitepress/theme/` owns only
   site-specific layout and CSS adaptation.

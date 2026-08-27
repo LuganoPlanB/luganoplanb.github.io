@@ -15,6 +15,7 @@
   --vp-c-gutter: var(--vp-c-bg);
   --vp-home-hero-name-color: var(--planb-color-accent-strong, #082952);
   --vp-code-block-bg: var(--planb-color-canvas-alt, #f3f9ff);
+  --vp-code-lang-color: var(--vp-c-text-1);
 }
 
 html[data-theme="light"] {

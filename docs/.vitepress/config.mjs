@@ -19,9 +19,15 @@ export default defineConfig({
     siteTitle: "Plan B Foundation",
     nav: [
       { text: "Foundation", link: "/foundation/", activeMatch: "^/foundation/" },
-      { text: "Projects", link: "/projects/", activeMatch: "^/projects/" },
-      { text: "Publications", link: "/publications/", activeMatch: "^/publications/" },
-      { text: "Participate", link: "/participate/", activeMatch: "^/participate/" },
+      {
+        text: "Explore",
+        items: [
+          { text: "Projects", link: "/projects/" },
+          { text: "Publications", link: "/publications/" },
+          { text: "Participate", link: "/participate/" },
+          { text: "Brand guide", link: "/branding/" },
+        ],
+      },
     ],
     sidebar: [
       {
@@ -31,6 +37,7 @@ export default defineConfig({
           { text: "Projects", link: "/projects/" },
           { text: "Publications and knowledge", link: "/publications/" },
           { text: "Participate", link: "/participate/" },
+          { text: "Brand guide", link: "/branding/" },
         ],
       },
     ],
