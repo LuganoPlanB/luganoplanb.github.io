@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 const impeccableExecutable = process.platform === "win32"
   ? "node_modules/.bin/impeccable.cmd"
   : "node_modules/.bin/impeccable";
-const targets = ["index.html", "src"];
+const targets = ["index.html", "branding/index.html", "src"];
 
 /** Runs the pinned detector and returns every configured finding. */
 function detectDesignIssues() {

@@ -79,6 +79,7 @@ const footer = createPlanBFooter({
         { label: "Mandate", href: "#mandate" },
         { label: "Five pillars", href: "#pillars" },
         { label: "Public work", href: "#public-work" },
+        { label: "Brand guide", href: "/branding/" },
       ],
     },
     {
