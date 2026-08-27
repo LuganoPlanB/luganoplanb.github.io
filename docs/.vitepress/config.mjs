@@ -16,6 +16,23 @@ export default defineConfig({
   ],
   themeConfig: {
     siteTitle: "Plan B Foundation",
+    nav: [
+      { text: "Foundation", link: "/foundation/", activeMatch: "^/foundation/" },
+      { text: "Projects", link: "/projects/", activeMatch: "^/projects/" },
+      { text: "Publications", link: "/publications/", activeMatch: "^/publications/" },
+      { text: "Participate", link: "/participate/", activeMatch: "^/participate/" },
+    ],
+    sidebar: [
+      {
+        text: "Plan B Foundation",
+        items: [
+          { text: "Foundation", link: "/foundation/" },
+          { text: "Projects", link: "/projects/" },
+          { text: "Publications and knowledge", link: "/publications/" },
+          { text: "Participate", link: "/participate/" },
+        ],
+      },
+    ],
     search: { provider: "local" },
     outline: { label: "On this page", level: [2, 3] },
     footer: {

@@ -1,8 +1,20 @@
 :root {
   color-scheme: light dark;
+  --vp-font-family-base: var(--planb-font-family, "Inter", "Segoe UI", Arial, sans-serif);
+  --vp-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --vp-c-brand-1: var(--planb-color-accent, #4f97e9);
   --vp-c-brand-2: var(--planb-color-accent, #4f97e9);
   --vp-c-brand-3: var(--planb-color-accent, #4f97e9);
+  --vp-c-bg: var(--planb-color-canvas, #fffefa);
+  --vp-c-bg-alt: var(--planb-color-canvas-alt, #f3f9ff);
+  --vp-c-bg-soft: var(--planb-color-panel-strong, #f3f8fd);
+  --vp-c-bg-elv: var(--planb-color-panel, #fcfcfc);
+  --vp-c-text-1: var(--planb-color-text, #030b20);
+  --vp-c-text-2: var(--planb-color-text-soft, rgba(3, 11, 32, 0.72));
+  --vp-c-divider: color-mix(in oklab, var(--planb-color-accent, #4f97e9) 24%, transparent);
+  --vp-c-gutter: var(--vp-c-bg);
+  --vp-home-hero-name-color: var(--planb-color-accent-strong, #082952);
+  --vp-code-block-bg: var(--planb-color-canvas-alt, #f3f9ff);
 }
 
 html[data-theme="light"] {
@@ -11,4 +23,47 @@ html[data-theme="light"] {
 
 html[data-theme="dark"] {
   color-scheme: dark;
+}
+
+.VPDoc .container {
+  max-width: 76rem;
+}
+
+.VPDoc .content {
+  padding-block: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.VPDoc .content-container {
+  max-width: 44rem;
+}
+
+.VPDoc .content :is(p, li) {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.VPDoc .content h1,
+.VPDoc .content h2,
+.VPDoc .content h3 {
+  color: var(--planb-color-accent-strong, #082952);
+  text-wrap: balance;
+}
+
+.VPDoc .content h2 {
+  border-top-color: var(--vp-c-divider);
+}
+
+.VPDoc :is(a, button, input, summary):focus-visible {
+  outline: 3px solid var(--planb-color-focus, #7468ff);
+  outline-offset: 3px;
+}
+
+.VPDoc .vp-doc :is(pre, table) {
+  max-inline-size: 100%;
+}
+
+@media (max-width: 959px) {
+  .VPDoc .content-container {
+    max-width: 48rem;
+  }
 }

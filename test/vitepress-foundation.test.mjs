@@ -17,6 +17,10 @@ test("VitePress uses the root domain, current metadata, local search, and favico
   assert.match(config, /provider:\s*"local"/);
   assert.match(config, /outline:/);
   assert.match(config, /footer:/);
+  for (const route of ["foundation", "projects", "publications", "participate"]) {
+    assert.match(config, new RegExp(`text: "${route[0].toUpperCase()}${route.slice(1)}"`));
+    assert.match(config, new RegExp(`link: "/${route}/"`));
+  }
   await access(new URL("../docs/public/favicon.svg", import.meta.url));
 });
 
@@ -42,4 +46,15 @@ test("custom home routing is isolated and renders the preserved homepage", () =>
   assert.match(home, /homepage-content\.json/);
   assert.match(home, /useData\(\)/);
   assert.match(home, /data-planb-theme-toggle/);
+  assert.match(home, /Learn more about the Foundation/);
+  assert.match(home, /href: "\/foundation\/"/);
+});
+
+test("document styling maps Plan B tokens without styling the custom homepage", async () => {
+  const css = await readFile(new URL("../docs/.vitepress/theme/custom.css", import.meta.url), "utf8");
+  assert.match(css, /--vp-font-family-base: var\(--planb-font-family/);
+  assert.match(css, /--vp-c-bg: var\(--planb-color-canvas/);
+  assert.match(css, /\.VPDoc \.content-container/);
+  assert.match(css, /:focus-visible/);
+  assert.doesNotMatch(css, /\.planb-home/);
 });

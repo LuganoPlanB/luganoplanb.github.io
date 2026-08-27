@@ -12,6 +12,15 @@ const regionLinks = (id) => ({
   software: links.slice(8, 16),
   contribute: links.slice(16, 17),
 }[id] || []);
+const learnMoreLink = (id) => ({
+  mandate: { label: "Learn more about the Foundation", href: "/foundation/" },
+  pillars: { label: "Learn more about the Foundation", href: "/foundation/" },
+  safeguards: { label: "Learn more about the Foundation", href: "/foundation/" },
+  "working-loop": { label: "Learn more about participation", href: "/participate/" },
+  "public-work": { label: "Browse publications and knowledge", href: "/publications/" },
+  software: { label: "Browse all projects", href: "/projects/" },
+  contribute: { label: "Learn more about participation", href: "/participate/" },
+}[id]);
 const { isDark } = useData();
 const themeTarget = computed(() => (isDark.value ? "light" : "dark"));
 const switchLabel = computed(() => `Switch to ${themeTarget.value} mode`);
@@ -65,8 +74,9 @@ const sectionId = (region) => ({
           <p v-else>{{ copy }}</p>
         </template>
       </div>
-      <div v-if="regionLinks(region.id).length" class="planb-action-row">
+      <div v-if="regionLinks(region.id).length || learnMoreLink(region.id)" class="planb-action-row">
         <a v-for="link in regionLinks(region.id)" :key="`${region.id}-${link.label}-${link.href}`" :class="link.label.startsWith('Explore') || link.label === 'Start with a proposal' ? 'planb-button-link' : 'planb-text-link'" :href="link.href">{{ link.label }}</a>
+        <a v-if="learnMoreLink(region.id)" class="planb-text-link" :href="learnMoreLink(region.id).href">{{ learnMoreLink(region.id).label }}</a>
       </div>
     </section>
   </main>
