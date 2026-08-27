@@ -2,6 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+const homepageContract = JSON.parse(
+  await readFile(new URL("./fixtures/homepage-content.json", import.meta.url), "utf8"),
+);
+
 const mainSource = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
 const indexSource = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const themeDomainSource = await readFile(
@@ -19,6 +23,31 @@ test("site owns substantive foundation content rather than placeholder copy", ()
   assert.match(mainSource, /Lugano Improvement Proposals/);
   assert.doesNotMatch(mainSource, /coming soon|placeholder|example\.com/i);
   assert.doesNotMatch(indexSource, /placeholder/i);
+});
+
+test("homepage content contract is complete and internally consistent", () => {
+  const expectedRegionOrder = [
+    "site-header", "hero", "mandate", "pillars", "safeguards", "working-loop",
+    "public-work", "software", "contribute", "footer",
+  ];
+  assert.deepEqual(homepageContract.regions.map(({ id }) => id), expectedRegionOrder);
+  assert.equal(new Set(homepageContract.regions.map(({ id }) => id)).size, homepageContract.regions.length);
+
+  for (const region of homepageContract.regions) {
+    assert.ok(region.heading.trim(), `${region.id} needs a heading`);
+    assert.ok(region.copy.length, `${region.id} needs substantive copy`);
+    assert.ok(region.copy.every((copy) => copy.trim()), `${region.id} has empty copy`);
+  }
+
+  for (const { label, href } of homepageContract.links) {
+    assert.ok(label.trim());
+    assert.ok(href === "/" || href.startsWith("#") || /^https:\/\//.test(href), `${href} must be a site root, anchor, or HTTPS`);
+    if (href.startsWith("https://")) assert.match(href, /^https:\/\/plan-b\.foundation(?:\/|$)/);
+  }
+
+  assert.equal(homepageContract.title, "Digital sovereignty and resilience | Plan B Foundation");
+  assert.match(homepageContract.description, /digital sovereignty and resilience/i);
+  assert.equal(homepageContract.favicon, "/favicon.svg");
 });
 
 test("site-specific styles load after the shared theme", () => {

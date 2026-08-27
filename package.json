@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
+    "test:homepage-contract": "node scripts/check-homepage-rendered-contract.mjs dist",
     "test:design": "node scripts/check-design.mjs"
   },
   "devDependencies": {
