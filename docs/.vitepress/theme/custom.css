@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light dark;
+  --vp-c-brand-1: var(--planb-color-accent, #4f97e9);
+  --vp-c-brand-2: var(--planb-color-accent, #4f97e9);
+  --vp-c-brand-3: var(--planb-color-accent, #4f97e9);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}

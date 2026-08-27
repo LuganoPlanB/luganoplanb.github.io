@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
+
+const config = await readFile(new URL("../docs/.vitepress/config.mjs", import.meta.url), "utf8");
+const theme = await readFile(new URL("../docs/.vitepress/theme/index.js", import.meta.url), "utf8");
+const layout = await readFile(new URL("../docs/.vitepress/theme/Layout.vue", import.meta.url), "utf8");
+const home = await readFile(new URL("../docs/.vitepress/theme/components/HomePage.vue", import.meta.url), "utf8");
+
+test("VitePress uses the root domain, current metadata, local search, and favicon", async () => {
+  assert.match(config, /base:\s*"\/"/);
+  assert.match(config, /cleanUrls:\s*true/);
+  assert.match(config, /lang:\s*"en-US"/);
+  assert.match(config, /Digital sovereignty and resilience \| Plan B Foundation/);
+  assert.match(config, /name:\s*"color-scheme", content:\s*"light dark"/);
+  assert.match(config, /href:\s*"\/favicon\.svg"/);
+  assert.match(config, /provider:\s*"local"/);
+  assert.match(config, /outline:/);
+  assert.match(config, /footer:/);
+  await access(new URL("../docs/public/favicon.svg", import.meta.url));
+});
+
+test("shared presentation loads before site-owned VitePress CSS", () => {
+  const shared = theme.indexOf('import "lugano-planb-vite-theme/theme.css";');
+  assert.ok(shared >= 0);
+  assert.ok(shared < theme.indexOf('import "./custom.css";'));
+  assert.ok(shared < theme.indexOf('import "./home.css";'));
+});
+
+test("the layout delegates documents to DefaultTheme and leaves VitePress as appearance authority", () => {
+  assert.match(theme, /extends:\s*DefaultTheme/);
+  assert.match(layout, /useData\(\)/);
+  assert.match(layout, /isDark/);
+  assert.match(layout, /document\.documentElement\.dataset\.theme/);
+  assert.doesNotMatch(layout, /initializePlanBThemeToggle|localStorage/);
+  assert.match(layout, /<DefaultTheme\.Layout v-else/);
+  assert.match(layout, /frontmatter\['planb-home'\]/);
+});
+
+test("custom home routing is isolated and keeps Markdown Content available", () => {
+  assert.match(layout, /<HomePage v-if=/);
+  assert.match(home, /<Content\s*\/>/);
+});
