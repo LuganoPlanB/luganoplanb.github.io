@@ -11,6 +11,7 @@ onMounted(() => {
     isDark,
     (dark) => {
       document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#111827" : "#ffffff");
     },
     { immediate: true },
   );

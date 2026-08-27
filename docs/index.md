@@ -1,7 +1,4 @@
 ---
 planb-home: true
+title: Digital sovereignty and resilience
 ---
-
-# Plan B Foundation
-
-The parallel VitePress foundation is ready for the preserved homepage migration.

@@ -44,7 +44,7 @@ try {
   });
   await page.setViewport({ width: 1440, height: 900 });
   await page.goto(url, { waitUntil: "networkidle0" });
-  await page.evaluate(() => localStorage.removeItem("planb-color-scheme"));
+  await page.evaluate(() => localStorage.removeItem("vitepress-theme-appearance"));
   await page.reload({ waitUntil: "networkidle0" });
 
   const rendered = await page.evaluate(() => ({
@@ -57,7 +57,7 @@ try {
     image: document.querySelector(".site-hero__image img") && { src: document.querySelector(".site-hero__image img").src, alt: document.querySelector(".site-hero__image img").alt },
     preload: document.querySelector('link[rel="preload"][as="image"]')?.href,
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    toggle: document.querySelector("[data-planb-theme-toggle]") && { label: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-label"), target: document.querySelector("[data-planb-theme-toggle]").dataset.themeTarget, pressed: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-pressed") },
+    toggle: document.querySelector("[data-planb-theme-toggle]") && { label: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-label"), target: document.querySelector("[data-planb-theme-toggle]").dataset.themeTarget, checked: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-checked") },
     links: [...document.querySelectorAll("a")].map((link) => ({ label: link.textContent.trim(), href: link.getAttribute("href") })),
   }));
 
@@ -73,7 +73,7 @@ try {
   assert.equal(rendered.overflow, false);
   assert.equal(rendered.toggle.target, "dark");
   assert.equal(rendered.toggle.label, "Switch to dark mode");
-  assert.equal(rendered.toggle.pressed, "false");
+  assert.equal(rendered.toggle.checked, "false");
   assert.doesNotMatch(rendered.text, /placeholder|coming soon/i);
 
   const normalizedText = rendered.text.replace(/\s+/g, " ").trim();
@@ -90,12 +90,12 @@ try {
   await page.reload({ waitUntil: "networkidle0" });
   const restoredTheme = await page.evaluate(() => ({
     rootTheme: document.documentElement.dataset.theme,
-    stored: localStorage.getItem("planb-color-scheme"),
+    stored: localStorage.getItem("vitepress-theme-appearance"),
     target: document.querySelector("[data-planb-theme-toggle]").dataset.themeTarget,
     label: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-label"),
-    pressed: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-pressed"),
+    checked: document.querySelector("[data-planb-theme-toggle]").getAttribute("aria-checked"),
   }));
-  assert.deepEqual(restoredTheme, { rootTheme: "dark", stored: "dark", target: "light", label: "Switch to light mode", pressed: "true" });
+  assert.deepEqual(restoredTheme, { rootTheme: "dark", stored: "dark", target: "light", label: "Switch to light mode", checked: "true" });
   assert.deepEqual(consoleErrors, []);
   assert.deepEqual(failedRequests.filter((requestUrl) => requestUrl.startsWith(url)), []);
   assert.deepEqual(failedLocalResponses, [], `failed local responses: ${JSON.stringify(failedLocalResponses)}`);

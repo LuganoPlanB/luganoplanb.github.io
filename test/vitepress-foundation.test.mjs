@@ -11,7 +11,7 @@ test("VitePress uses the root domain, current metadata, local search, and favico
   assert.match(config, /base:\s*"\/"/);
   assert.match(config, /cleanUrls:\s*true/);
   assert.match(config, /lang:\s*"en-US"/);
-  assert.match(config, /Digital sovereignty and resilience \| Plan B Foundation/);
+  assert.match(config, /title:\s*"Plan B Foundation"/);
   assert.match(config, /name:\s*"color-scheme", content:\s*"light dark"/);
   assert.match(config, /href:\s*"\/favicon\.svg"/);
   assert.match(config, /provider:\s*"local"/);
@@ -37,7 +37,9 @@ test("the layout delegates documents to DefaultTheme and leaves VitePress as app
   assert.match(layout, /frontmatter\['planb-home'\]/);
 });
 
-test("custom home routing is isolated and keeps Markdown Content available", () => {
+test("custom home routing is isolated and renders the preserved homepage", () => {
   assert.match(layout, /<HomePage v-if=/);
-  assert.match(home, /<Content\s*\/>/);
+  assert.match(home, /homepage-content\.json/);
+  assert.match(home, /useData\(\)/);
+  assert.match(home, /data-planb-theme-toggle/);
 });

@@ -1,15 +1,18 @@
 import { defineConfig } from "vitepress";
 
 export default defineConfig({
-  title: "Digital sovereignty and resilience | Plan B Foundation",
+  title: "Plan B Foundation",
   description:
     "Plan B Foundation advances Lugano's digital sovereignty and resilience through public-interest research, open knowledge, and practical technology.",
   lang: "en-US",
   base: "/",
   cleanUrls: true,
+  appearance: true,
   head: [
     ["meta", { name: "color-scheme", content: "light dark" }],
+    ["meta", { name: "theme-color", content: "#ffffff" }],
     ["link", { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }],
+    ["link", { rel: "preload", as: "image", href: "/front_hero_desktop_frame.jpg", fetchpriority: "high" }],
   ],
   themeConfig: {
     siteTitle: "Plan B Foundation",
